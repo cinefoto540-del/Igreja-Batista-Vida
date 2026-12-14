@@ -1,679 +1,701 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Igreja Batista Vida | Cadastro & Painel ao Vivo</title>
-  <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-light: #2563eb;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --success: #16a34a;
-      --visitor: #7c3aed;
-      --warning: #d97706;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 48px; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culto da Virada - Igreja Batista Vida</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
 
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff;
-      padding: 24px 16px;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    header h1 { font-size: 1.75rem; margin-bottom: 4px; }
-    header p { opacity: 0.92; font-size: 0.95rem; }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255,255,255,0.18);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      margin-top: 10px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
-    .dot.offline { background: #facc15; }
+        body {
+            background-color: #0b1120;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
 
-    .top-actions {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      display: flex;
-      gap: 8px;
-    }
-    .top-btn {
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      text-decoration: none;
-      border: none;
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .top-btn:hover { background: rgba(255,255,255,0.28); }
-    .top-btn.qr-highlight {
-      background: #ffffff;
-      color: var(--primary);
-    }
-    .top-btn.qr-highlight:hover { background: #eff6ff; }
+        .container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+        }
 
-    /* Modal do QR Code */
-    .qr-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.7);
-      z-index: 999;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .qr-modal.open { display: flex; }
-    .qr-box {
-      background: var(--card);
-      color: var(--text);
-      width: 100%;
-      max-width: 390px;
-      border-radius: 16px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-    }
-    .qr-box h3 { color: var(--primary); font-size: 1.25rem; margin-bottom: 4px; }
-    .qr-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
-    #qrcodeCanvas {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 14px;
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      margin: 0 auto 14px auto;
-      width: fit-content;
-    }
-    .qr-link-text {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      padding: 8px 10px;
-      border-radius: 8px;
-      word-break: break-all;
-      margin-bottom: 14px;
-    }
-    .qr-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .qr-btns button {
-      padding: 10px;
-      border-radius: 8px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .btn-copy-link { background: var(--primary-light); color: #fff; }
-    .btn-close-qr { background: #e2e8f0; color: var(--text); }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #334155;
+        }
 
-    .container { max-width: 1100px; margin: 22px auto; padding: 0 16px; }
+        .badge {
+            display: inline-block;
+            background-color: #332701;
+            color: #fcd34d;
+            border: 1px solid #f59e0b;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
 
-    /* Formulário Público */
-    .form-card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 24px 20px;
-      max-width: 600px;
-      margin: 0 auto 28px auto;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-      border: 1px solid #e2e8f0;
-    }
-    .form-card h2 {
-      color: var(--primary);
-      font-size: 1.3rem;
-      margin-bottom: 4px;
-      text-align: center;
-    }
-    .form-card .subtitle {
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
-      margin-bottom: 18px;
-    }
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #fcd34d;
+            margin-bottom: 6px;
+        }
 
-    .tipo-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .tipo-option input { display: none; }
-    .tipo-option span {
-      display: block;
-      text-align: center;
-      padding: 12px 10px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      color: var(--muted);
-      transition: all 0.15s;
-    }
-    .tipo-option input:checked + span.opt-membro {
-      border-color: var(--primary-light);
-      background: #eff6ff;
-      color: var(--primary);
-    }
-    .tipo-option input:checked + span.opt-visitante {
-      border-color: var(--visitor);
-      background: #f5f3ff;
-      color: var(--visitor);
-    }
+        header p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
 
-    label.field-label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
-    input[type="text"], input[type="tel"], input[type="number"], select {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      margin-bottom: 14px;
-      font-size: 1rem;
-      background: #fff;
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
-    }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 12px;
-    }
-    .btn-submit {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      background: var(--success);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 4px;
-      box-shadow: 0 3px 10px rgba(22,163,74,0.25);
-    }
-    .btn-submit:hover { opacity: 0.94; }
+        .counter-card {
+            background-color: #162035;
+            border: 2px solid #f59e0b;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
 
-    .feedback-msg {
-      display: none;
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 8px;
-      background: #dcfce7;
-      color: #166534;
-      font-weight: 600;
-      text-align: center;
-      font-size: 0.92rem;
-    }
+        .counter-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fcd34d;
+            font-weight: bold;
+        }
 
-    /* Resumo ao Vivo */
-    .section-title {
-      font-size: 1.25rem;
-      color: var(--primary);
-      margin-bottom: 14px;
-      font-weight: 700;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .stat-card {
-      background: var(--card);
-      padding: 16px 12px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      border: 1px solid #e2e8f0;
-    }
-    .stat-card span { font-size: 0.82rem; color: var(--muted); display: block; margin-bottom: 6px; font-weight: 600; }
-    .stat-card strong { font-size: 1.85rem; color: var(--primary); }
-    .stat-card.visitor strong { color: var(--visitor); }
-    .stat-card.green strong { color: var(--success); }
-    .stat-card.orange strong { color: var(--warning); }
+        .counter-number {
+            font-size: 64px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+            margin: 8px 0;
+        }
 
-    .panels-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px;
-    }
-    .panel {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      border: 1px solid #e2e8f0;
-    }
-    .panel h3 {
-      font-size: 1.08rem;
-      color: var(--primary);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .filter-row input, .filter-row select {
-      margin-bottom: 0;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-    }
-    .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      max-height: 400px;
-      overflow-y: auto;
-    }
-    .item-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 10px 12px;
-      background: #f8fafc;
-    }
-    .item-card h4 { font-size: 0.96rem; margin-bottom: 3px; }
-    .item-card p { font-size: 0.84rem; color: var(--muted); }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .badge {
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-    .badge.membro { background: #dbeafe; color: #1e40af; }
-    .badge.visitante { background: #ede9fe; color: #5b21b6; }
-    .badge.celula { background: #dcfce7; color: #166534; }
-    .badge.sem-celula { background: #fef3c7; color: #92400e; }
-    .empty { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 20px 0; }
+        .counter-sub {
+            font-size: 13px;
+            color: #94a3b8;
+        }
 
-    @media (max-width: 640px) {
-      .top-actions { position: static; justify-content: center; margin-top: 12px; }
-      .row-2 { grid-template-columns: 1fr; gap: 0; }
-    }
-  </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+        .form-card, .list-card, .admin-panel {
+            background-color: #162035;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 7px;
+            color: #e2e8f0;
+        }
+
+        input, select {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 10px;
+            border: 2px solid #475569;
+            background-color: #0f172a;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+
+        .btn-confirm {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 10px;
+            background-color: #f59e0b;
+            color: #0b1120;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .list-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .admin-btn {
+            background-color: #0f172a;
+            border: 1px solid #64748b;
+            color: #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-print {
+            background-color: #38bdf8;
+            color: #082f49;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .public-list {
+            list-style: none;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .public-item {
+            padding: 11px 14px;
+            background-color: #0f172a;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .admin-panel {
+            display: none;
+            border-color: #10b981;
+        }
+
+        .admin-panel.ativo {
+            display: block;
+        }
+
+        .extrato-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .extrato-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .extrato-coluna {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .extrato-coluna h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .extrato-lista {
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .extrato-lista li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #1e293b;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .admin-registro {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reg-detalhes {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-top: 3px;
+        }
+
+        .reg-acoes {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-status {
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-pago {
+            background-color: #10b981;
+            color: #064e3b;
+        }
+
+        .btn-pendente {
+            background-color: #f59e0b;
+            color: #0b1120;
+        }
+
+        .btn-del {
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .aviso-box {
+            display: none;
+            background-color: #10b981;
+            color: #064e3b;
+            font-weight: bold;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* Estilo exclusivo na hora de imprimir o extrato */
+        @media print {
+            body {
+                background-color: #ffffff;
+                color: #000000;
+                padding: 10px;
+            }
+            .form-card, .list-card, .btn-print, .admin-btn, .btn-status, .btn-del, footer, #avisoBox {
+                display: none !important;
+            }
+            .counter-card, .admin-panel, .extrato-coluna, .admin-registro {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                border: 1px solid #000000 !important;
+                box-shadow: none !important;
+            }
+            .counter-number, h1, h2, h3, .counter-label {
+                color: #000000 !important;
+            }
+            .admin-panel {
+                display: block !important;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <h1>Igreja Batista Vida</h1>
-    <p>Bem-vindo! Faça seu cadastro rápido abaixo</p>
-    <div class="status-pill">
-      <span class="dot" id="statusDot"></span>
-      <span id="statusText">Conectando à nuvem...</span>
-    </div>
-    <div class="top-actions">
-      <button type="button" id="btnAbrirQr" class="top-btn qr-highlight">QR Code</button>
-      <a href="admin.html" class="top-btn">Área Admin</a>
-    </div>
-  </header>
 
-  <!-- Janela do QR Code -->
-  <div class="qr-modal" id="qrModal">
-    <div class="qr-box">
-      <h3>Escaneie para Cadastrar</h3>
-      <p>Aponte a câmera do celular para abrir o cadastro</p>
-      <div id="qrcodeCanvas"></div>
-      <div class="qr-link-text" id="qrLinkTexto"></div>
-      <div class="qr-btns">
-        <button type="button" class="btn-copy-link" id="btnCopiarLink">Copiar Link</button>
-        <button type="button" class="btn-close-qr" id="btnFecharQr">Fechar</button>
-      </div>
-    </div>
-  </div>
+<div class="container">
+    <header>
+        <div class="badge">✨ Culto da Virada • Ano Novo</div>
+        <h1>Igreja Batista Vida</h1>
+        <p>Confirme sua presença para celebrarmos juntos a chegada do novo ano!</p>
+    </header>
 
-  <div class="container">
-    <!-- CADASTRO RÁPIDO -->
+    <div class="aviso-box" id="avisoBox"></div>
+
+    <!-- Contador Geral -->
+    <div class="counter-card">
+        <div class="counter-label">Pessoas Confirmadas</div>
+        <div class="counter-number" id="totalPessoas">0</div>
+        <div class="counter-sub" id="statusConexao">Conectando...</div>
+    </div>
+
+    <!-- Formulário de Cadastro -->
     <div class="form-card">
-      <h2>Cadastro Rápido</h2>
-      <p class="subtitle">Preencha seus dados em segundos</p>
-
-      <form id="formCadastroRapido">
-        <div class="tipo-group">
-          <label class="tipo-option">
-            <input type="radio" name="tipoPessoa" value="Membro" checked />
-            <span class="opt-membro">Sou Membro</span>
-          </label>
-          <label class="tipo-option">
-            <input type="radio" name="tipoPessoa" value="Visitante" />
-            <span class="opt-visitante">Sou Visitante</span>
-          </label>
+        <div class="form-group">
+            <label for="nomeInput">Seu Nome Completo</label>
+            <input type="text" id="nomeInput" placeholder="Digite seu nome aqui...">
         </div>
-
-        <label class="field-label" for="cadNome">Nome Completo *</label>
-        <input type="text" id="cadNome" placeholder="Digite seu nome" required />
-
-        <div class="row-2">
-          <div>
-            <label class="field-label" for="cadTel">Telefone / WhatsApp *</label>
-            <input type="tel" id="cadTel" placeholder="(00) 90000-0000" maxlength="15" required />
-          </div>
-          <div>
-            <label class="field-label" for="cadIdade">Idade *</label>
-            <input type="number" id="cadIdade" placeholder="Ex: 28" min="1" max="120" required />
-          </div>
+        <div class="form-group">
+            <label for="qtdSelect">Quantas pessoas vão (incluindo você)?</label>
+            <select id="qtdSelect">
+                <option value="1">1 pessoa</option>
+                <option value="2">2 pessoas</option>
+                <option value="3">3 pessoas</option>
+                <option value="4">4 pessoas</option>
+                <option value="5">5 pessoas</option>
+                <option value="6">6 pessoas</option>
+                <option value="7">7 pessoas</option>
+                <option value="8">8 pessoas</option>
+            </select>
         </div>
-
-        <label class="field-label" for="cadCelula">Escolha uma Célula (opcional)</label>
-        <select id="cadCelula">
-          <option value="Fora de célula">Ainda não tenho célula / Sem célula</option>
-        </select>
-
-        <button type="submit" class="btn-submit">Confirmar Cadastro</button>
-        <div class="feedback-msg" id="feedbackMsg">Cadastro realizado com sucesso!</div>
-      </form>
+        <button type="button" class="btn-confirm" id="btnConfirmar">Confirmar Presença</button>
     </div>
 
-    <!-- RESUMO AO VIVO -->
-    <h2 class="section-title">Resumo ao Vivo</h2>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <span>Total Cadastrados</span>
-        <strong id="totalGeral">0</strong>
-      </div>
-      <div class="stat-card">
-        <span>Membros</span>
-        <strong id="totalMembros">0</strong>
-      </div>
-      <div class="stat-card visitor">
-        <span>Visitantes</span>
-        <strong id="totalVisitantes">0</strong>
-      </div>
-      <div class="stat-card green">
-        <span>Em Células</span>
-        <strong id="emCelulas">0</strong>
-      </div>
-      <div class="stat-card orange">
-        <span>Sem Célula</span>
-        <strong id="semCelulas">0</strong>
-      </div>
-    </div>
-
-    <div class="panels-grid">
-      <!-- PESSOAS -->
-      <div class="panel">
-        <h3>Membros e Visitantes</h3>
-        <div class="filter-row">
-          <input type="text" id="buscaNome" placeholder="Buscar nome..." />
-          <select id="filtroTipo">
-            <option value="Todos">Todos (Membros e Visitantes)</option>
-            <option value="Membro">Somente Membros</option>
-            <option value="Visitante">Somente Visitantes</option>
-            <option value="SemCelula">Sem Célula</option>
-          </select>
+    <!-- Lista Pública: Somente Nomes -->
+    <div class="list-card">
+        <div class="list-header">
+            <h2>Nomes Confirmados</h2>
+            <button type="button" class="admin-btn" id="btnAdmin">🔒 Admin</button>
         </div>
-        <div id="listaPessoas" class="item-list"><p class="empty">Carregando...</p></div>
-      </div>
-
-      <!-- CÉLULAS -->
-      <div class="panel">
-        <h3>Células e Participantes</h3>
-        <div id="listaCelulas" class="item-list"><p class="empty">Carregando...</p></div>
-      </div>
-
-      <!-- EVENTOS -->
-      <div class="panel">
-        <h3>Próximos Eventos</h3>
-        <div id="listaEventos" class="item-list"><p class="empty">Carregando...</p></div>
-      </div>
+        <ul class="public-list" id="listaPublica">
+            <li style="text-align:center; color:#94a3b8; padding:15px;">Carregando...</li>
+        </ul>
     </div>
-  </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    <!-- Painel Exclusivo do Admin -->
+    <div class="admin-panel" id="painelAdmin">
+        <div class="list-header">
+            <h2>Extrato & Controle Admin</h2>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-print" id="btnImprimir">🖨️ Imprimir Extrato</button>
+                <button type="button" class="admin-btn" id="btnSairAdmin">Sair</button>
+            </div>
+        </div>
 
-    const FIREBASE_DB_URL = "https://igreja-batista-vida-b184c-default-rtdb.firebaseio.com";
-    const app = initializeApp({ databaseURL: FIREBASE_DB_URL });
-    const db = getDatabase(app);
+        <div class="extrato-grid">
+            <div class="extrato-coluna">
+                <h3 style="color:#34d399;">✅ Quem Pagou (<span id="qtdPagos">0</span>)</h3>
+                <ul class="extrato-lista" id="extratoPagos"></ul>
+            </div>
+            <div class="extrato-coluna">
+                <h3 style="color:#fbbf24;">⏳ Quem Falta Pagar (<span id="qtdPendentes">0</span>)</h3>
+                <ul class="extrato-lista" id="extratoPendentes"></ul>
+            </div>
+        </div>
 
-    // QR Code da URL pública sem parâmetros extras
-    const urlCadastro = window.location.origin + window.location.pathname;
-    const qrModal = document.getElementById("qrModal");
-    const qrLinkTexto = document.getElementById("qrLinkTexto");
-    const qrcodeContainer = document.getElementById("qrcodeCanvas");
-    qrLinkTexto.textContent = urlCadastro;
+        <h3 style="font-size:14px; margin-bottom:10px; color:#e2e8f0;">Cadastros Atualizados</h3>
+        <div id="listaAdminDetalhada"></div>
+    </div>
 
-    let qrGerado = false;
-    function garantirQrCode() {
-      if (!qrGerado && typeof QRCode !== "undefined") {
-        new QRCode(qrcodeContainer, {
-          text: urlCadastro,
-          width: 210,
-          height: 210,
-          colorDark: "#1e3a8a",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.H
+    <footer>
+        Igreja Batista Vida • Que Deus abençoe seu novo ano!
+    </footer>
+</div>
+
+<script>
+    // =========================================================================
+    // COLE AQUI A URL DO SEU FIREBASE REALTIME DATABASE ANTES DE SUBIR NO GITHUB
+    // Exemplo: "https://seu-projeto-default-rtdb.firebaseio.com"
+    // =========================================================================
+    const FIREBASE_PADRAO = "";
+    const SENHA_ADMIN = "vida2026";
+
+    let modoAdmin = false;
+    let registros = [];
+
+    function obterUrlFirebase() {
+        return FIREBASE_PADRAO.trim().replace(/\/$/, '');
+    }
+
+    function mostrarAviso(texto, erro = false) {
+        const box = document.getElementById("avisoBox");
+        box.textContent = texto;
+        box.style.backgroundColor = erro ? "#ef4444" : "#10b981";
+        box.style.color = erro ? "#ffffff" : "#064e3b";
+        box.style.display = "block";
+        setTimeout(() => { box.style.display = "none"; }, 3500);
+    }
+
+    async function carregarDados() {
+        const dbUrl = obterUrlFirebase();
+
+        if (!dbUrl) {
+            document.getElementById("statusConexao").textContent = "⚠️ Modo local (configure a URL do Firebase para salvar online)";
+            const local = localStorage.getItem("ibv_virada_lista_v3");
+            registros = local ? JSON.parse(local) : [];
+            renderizar();
+            return;
+        }
+
+        try {
+            const resp = await fetch(`${dbUrl}/virada_confirmados.json`);
+            if (!resp.ok) throw new Error("Erro HTTP");
+            const data = await resp.json();
+
+            registros = [];
+            if (data) {
+                Object.keys(data).forEach(key => {
+                    registros.push({ id: key, ...data[key] });
+                });
+            }
+            registros.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            document.getElementById("statusConexao").textContent = "🟢 Atualizando automaticamente";
+            renderizar();
+        } catch (e) {
+            document.getElementById("statusConexao").textContent = "⚠️ Erro ao conectar com o banco de dados";
+        }
+    }
+
+    async function confirmarPresenca() {
+        const nomeEl = document.getElementById("nomeInput");
+        const qtdEl = document.getElementById("qtdSelect");
+
+        const nome = nomeEl.value.trim();
+        const qtd = parseInt(qtdEl.value, 10) || 1;
+
+        if (nome.length < 2) {
+            mostrarAviso("Por favor, digite seu nome primeiro.", true);
+            nomeEl.focus();
+            return;
+        }
+
+        const agora = new Date();
+        const horaFormatada = agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) +
+                              " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+        const novoRegistro = {
+            nome: nome,
+            qtd: qtd,
+            pago: false,
+            dataHora: horaFormatada,
+            timestamp: Date.now()
+        };
+
+        const dbUrl = obterUrlFirebase();
+
+        if (!dbUrl) {
+            novoRegistro.id = "local_" + Date.now();
+            registros.unshift(novoRegistro);
+            localStorage.setItem("ibv_virada_lista_v3", JSON.stringify(registros));
+            renderizar();
+        } else {
+            try {
+                const resp = await fetch(`${dbUrl}/virada_confirmados.json`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(novoRegistro)
+                });
+                if (!resp.ok) throw new Error("Erro ao salvar");
+                await carregarDados();
+            } catch (e) {
+                mostrarAviso("Erro ao salvar no banco de dados.", true);
+                return;
+            }
+        }
+
+        nomeEl.value = "";
+        qtdEl.value = "1";
+        mostrarAviso(`Presença confirmada, ${nome}!`);
+    }
+
+    async function alternarPagamento(id) {
+        const item = registros.find(r => r.id === id);
+        if (!item) return;
+
+        const novoEstadoPago = !Boolean(item.pago);
+        const dbUrl = obterUrlFirebase();
+
+        if (!dbUrl) {
+            item.pago = novoEstadoPago;
+            localStorage.setItem("ibv_virada_lista_v3", JSON.stringify(registros));
+            renderizar();
+        } else {
+            await fetch(`${dbUrl}/virada_confirmados/${id}.json`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ pago: novoEstadoPago })
+            });
+            await carregarDados();
+        }
+    }
+
+    async function removerRegistro(id) {
+        if (!confirm("Remover este registro definitivamente?")) return;
+        const dbUrl = obterUrlFirebase();
+
+        if (!dbUrl) {
+            registros = registros.filter(r => r.id !== id);
+            localStorage.setItem("ibv_virada_lista_v3", JSON.stringify(registros));
+            renderizar();
+        } else {
+            await fetch(`${dbUrl}/virada_confirmados/${id}.json`, { method: "DELETE" });
+            await carregarDados();
+        }
+    }
+
+    function abrirAdmin() {
+        if (modoAdmin) return;
+        const senha = prompt("Digite a senha do Admin:");
+        if (senha === SENHA_ADMIN) {
+            modoAdmin = true;
+            renderizar();
+        } else if (senha !== null) {
+            mostrarAviso("Senha incorreta!", true);
+        }
+    }
+
+    function fecharAdmin() {
+        modoAdmin = false;
+        renderizar();
+    }
+
+    function imprimirExtrato() {
+        if (!modoAdmin) {
+            abrirAdmin();
+            if (!modoAdmin) return;
+        }
+        window.print();
+    }
+
+    function renderizar() {
+        const listaPublicaEl = document.getElementById("listaPublica");
+        const totalPessoasEl = document.getElementById("totalPessoas");
+        const painelAdminEl = document.getElementById("painelAdmin");
+
+        let somaPessoas = 0;
+        let pessoasPagas = 0;
+        let pessoasPendentes = 0;
+
+        const listaPagos = [];
+        const listaPendentes = [];
+
+        registros.forEach(item => {
+            const qtd = parseInt(item.qtd, 10) || 1;
+            const estaPago = Boolean(item.pago);
+
+            somaPessoas += qtd;
+
+            if (estaPago) {
+                pessoasPagas += qtd;
+                listaPagos.push({ ...item, qtd });
+            } else {
+                pessoasPendentes += qtd;
+                listaPendentes.push({ ...item, qtd });
+            }
         });
-        qrGerado = true;
-      }
+
+        totalPessoasEl.textContent = somaPessoas;
+
+        if (registros.length === 0) {
+            listaPublicaEl.innerHTML = '<li style="text-align:center; color:#94a3b8; padding:15px;">Nenhuma presença confirmada ainda.</li>';
+        } else {
+            listaPublicaEl.innerHTML = registros
+                .map(item => `<li class="public-item">${escapeHtml(item.nome)}</li>`)
+                .join("");
+        }
+
+        if (!modoAdmin) {
+            painelAdminEl.classList.remove("ativo");
+            return;
+        }
+
+        painelAdminEl.classList.add("ativo");
+
+        document.getElementById("qtdPagos").textContent = pessoasPagas;
+        document.getElementById("qtdPendentes").textContent = pessoasPendentes;
+
+        const extratoPagosEl = document.getElementById("extratoPagos");
+        const extratoPendentesEl = document.getElementById("extratoPendentes");
+
+        extratoPagosEl.innerHTML = listaPagos.length === 0
+            ? '<li style="color:#94a3b8;">Nenhum marcado como pago</li>'
+            : listaPagos.map(r => `
+                <li>
+                    <span>${escapeHtml(r.nome)}</span>
+                    <strong>${r.qtd} ${r.qtd > 1 ? "pessoas" : "pessoa"}</strong>
+                </li>
+            `).join("");
+
+        extratoPendentesEl.innerHTML = listaPendentes.length === 0
+            ? '<li style="color:#94a3b8;">Ninguém pendente</li>'
+            : listaPendentes.map(r => `
+                <li>
+                    <span>${escapeHtml(r.nome)}</span>
+                    <strong>${r.qtd} ${r.qtd > 1 ? "pessoas" : "pessoa"}</strong>
+                </li>
+            `).join("");
+
+        const detalhadaEl = document.getElementById("listaAdminDetalhada");
+        if (registros.length === 0) {
+            detalhadaEl.innerHTML = '<p style="color:#94a3b8; font-size:13px;">Sem registros.</p>';
+        } else {
+            detalhadaEl.innerHTML = registros.map(item => {
+                const qtd = parseInt(item.qtd, 10) || 1;
+                const estaPago = Boolean(item.pago);
+
+                return `
+                    <div class="admin-registro">
+                        <div>
+                            <strong>${escapeHtml(item.nome)}</strong>
+                            <div class="reg-detalhes">
+                                ${qtd} ${qtd > 1 ? "pessoas" : "pessoa"} • ${escapeHtml(item.dataHora || "")}
+                            </div>
+                        </div>
+                        <div class="reg-acoes">
+                            <button type="button" class="btn-status ${estaPago ? "btn-pago" : "btn-pendente"}" onclick="alternarPagamento('${item.id}')">
+                                ${estaPago ? "✅ PAGO" : "⏳ MARCAR PAGO"}
+                            </button>
+                            <button type="button" class="btn-del" onclick="removerRegistro('${item.id}')">X</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
     }
 
-    document.getElementById("btnAbrirQr").addEventListener("click", () => {
-      garantirQrCode();
-      qrModal.classList.add("open");
-    });
-    document.getElementById("btnFecharQr").addEventListener("click", () => {
-      qrModal.classList.remove("open");
-    });
-    qrModal.addEventListener("click", (e) => {
-      if (e.target === qrModal) qrModal.classList.remove("open");
-    });
-    document.getElementById("btnCopiarLink").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(urlCadastro);
-        const btn = document.getElementById("btnCopiarLink");
-        btn.textContent = "Copiado!";
-        setTimeout(() => { btn.textContent = "Copiar Link"; }, 1800);
-      } catch {
-        alert("Link: " + urlCadastro);
-      }
-    });
-
-    let pessoas = [];
-    let celulas = [];
-    let eventos = [];
-
-    // Status conexão
-    const statusDot = document.getElementById("statusDot");
-    const statusText = document.getElementById("statusText");
-    onValue(ref(db, ".info/connected"), (snap) => {
-      if (snap.val() === true) {
-        statusDot.classList.remove("offline");
-        statusText.textContent = "Ao vivo na nuvem";
-      } else {
-        statusDot.classList.add("offline");
-        statusText.textContent = "Reconectando...";
-      }
-    });
-
-    // Máscara telefone
-    document.getElementById("cadTel").addEventListener("input", (e) => {
-      let v = e.target.value.replace(/\D/g, "");
-      if (v.length > 11) v = v.slice(0, 11);
-      if (v.length > 6) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
-      else if (v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
-      else if (v.length > 0) v = `(${v}`;
-      e.target.value = v;
-    });
-
-    // Enviar Cadastro Rápido
-    document.getElementById("formCadastroRapido").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const tipo = document.querySelector('input[name="tipoPessoa"]:checked').value;
-      const nome = document.getElementById("cadNome").value.trim();
-      const telefone = document.getElementById("cadTel").value.trim();
-      const idade = document.getElementById("cadIdade").value.trim();
-      const celula = document.getElementById("cadCelula").value;
-
-      const novoRef = push(ref(db, "igreja_dados/membros"));
-      await set(novoRef, {
-        tipo,
-        nome,
-        telefone,
-        idade,
-        celula,
-        criadoEm: new Date().toISOString()
-      });
-
-      document.getElementById("formCadastroRapido").reset();
-      const fb = document.getElementById("feedbackMsg");
-      fb.style.display = "block";
-      setTimeout(() => { fb.style.display = "none"; }, 3500);
-    });
-
-    // Escutar dados em tempo real
-    onValue(ref(db, "igreja_dados"), (snapshot) => {
-      const data = snapshot.val() || {};
-      pessoas = data.membros ? Object.values(data.membros) : [];
-      celulas = data.celulas ? Object.values(data.celulas) : [];
-      eventos = data.eventos ? Object.values(data.eventos) : [];
-      atualizarTela();
-    });
-
-    function atualizarTela() {
-      const membrosList = pessoas.filter(p => (p.tipo || "Membro") === "Membro");
-      const visitantesList = pessoas.filter(p => p.tipo === "Visitante");
-      const comCelula = pessoas.filter(p => p.celula && p.celula !== "Fora de célula");
-      const semCelula = pessoas.filter(p => !p.celula || p.celula === "Fora de célula");
-
-      document.getElementById("totalGeral").textContent = pessoas.length;
-      document.getElementById("totalMembros").textContent = membrosList.length;
-      document.getElementById("totalVisitantes").textContent = visitantesList.length;
-      document.getElementById("emCelulas").textContent = comCelula.length;
-      document.getElementById("semCelulas").textContent = semCelula.length;
-
-      // Atualizar select de células no formulário
-      const selCel = document.getElementById("cadCelula");
-      const selecionadaAntes = selCel.value;
-      selCel.innerHTML = '<option value="Fora de célula">Ainda não tenho célula / Sem célula</option>';
-      celulas.forEach(c => {
-        selCel.innerHTML += `<option value="${c.nome}">${c.nome}${c.lider ? " (Líder: " + c.lider + ")" : ""}</option>`;
-      });
-      if ([...selCel.options].some(o => o.value === selecionadaAntes)) {
-        selCel.value = selecionadaAntes;
-      }
-
-      renderPessoas();
-      renderCelulas();
-      renderEventos();
+    function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
     }
 
-    function renderPessoas() {
-      const termo = document.getElementById("buscaNome").value.toLowerCase();
-      const filtro = document.getElementById("filtroTipo").value;
+    document.getElementById("btnConfirmar").addEventListener("click", confirmarPresenca);
+    document.getElementById("btnAdmin").addEventListener("click", abrirAdmin);
+    document.getElementById("btnSairAdmin").addEventListener("click", fecharAdmin);
+    document.getElementById("btnImprimir").addEventListener("click", imprimirExtrato);
+    document.getElementById("nomeInput").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") confirmarPresenca();
+    });
 
-      const filtradas = pessoas.filter(p => {
-        const tipoPessoa = p.tipo || "Membro";
-        const semCel = !p.celula || p.celula === "Fora de célula";
-        const matchNome = p.nome.toLowerCase().includes(termo) || (p.celula || "").toLowerCase().includes(termo);
-        if (!matchNome) return false;
-        if (filtro === "Membro") return tipoPessoa === "Membro";
-        if (filtro === "Visitante") return tipoPessoa === "Visitante";
-        if (filtro === "SemCelula") return semCel;
-        return true;
-      });
+    carregarDados();
+    setInterval(() => {
+        if (obterUrlFirebase()) carregarDados();
+    }, 5000);
+</script>
 
-      const el = document.getElementById("listaPessoas");
-      if (!filtradas.length) {
-        el.innerHTML = '<p class="empty">Nenhuma pessoa encontrada.</p>';
-        return;
-      }
-
-      el.innerHTML = [...filtradas].reverse().map(p => {
-        const tipoPessoa = p.tipo || "Membro";
-        const semCel = !p.celula || p.celula === "Fora de célula";
-        return `
-          <div class="item-card">
-            <h4>${p.nome} ${p.idade ? `(${p.idade} anos)` : ""}</h4>
-            ${p.telefone ? `<p>📱 ${p.telefone}</p>` : ""}
-            <div class="badges">
-              <span class="badge ${tipoPessoa === "Visitante" ? "visitante" : "membro"}">${tipoPessoa}</span>
-              <span class="badge ${semCel ? "sem-celula" : "celula"}">${semCel ? "Sem célula" : p.celula}</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderCelulas() {
-      const el = document.getElementById("listaCelulas");
-      if (!celulas.length) {
-        el.innerHTML = '<p class="empty">Nenhuma célula cadastrada ainda.</p>';
-        return;
-      }
-      el.innerHTML = celulas.map(c => {
-        const participantes = pessoas.filter(p => p.celula === c.nome);
-        const nomes = participantes.map(p => p.nome).join(", ");
-        return `
-          <div class="item-card">
-            <h4>${c.nome}</h4>
-            <p>Líder: <strong>${c.lider || "Não informado"}</strong></p>
-            <div class="badges">
-              <span class="badge celula">${participantes.length} ${participantes.length === 1 ? "pessoa" : "pessoas"}</span>
-            </div>
-            ${nomes ? `<p style="margin-top:6px; font-size:0.8rem;">👥 ${nomes}</p>` : ""}
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderEventos() {
-      const el = document.getElementById("listaEventos");
-      if (!eventos.length) {
-        el.innerHTML = '<p class="empty">Nenhum evento cadastrado.</p>';
-        return;
-      }
-      const ordenados = [...eventos].sort((a, b) => (a.data || "").localeCompare(b.data || ""));
-      el.innerHTML = ordenados.map(ev => {
-        const dataBr = ev.data ? ev.data.split("-").reverse().join("/") : "";
-        return `
-          <div class="item-card">
-            <h4>${ev.nome}</h4>
-            <p>📅 ${dataBr} ${ev.horario ? "• ⏰ " + ev.horario : ""}</p>
-            ${ev.descricao ? `<p>📍 ${ev.descricao}</p>` : ""}
-          </div>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("buscaNome").addEventListener("input", renderPessoas);
-    document.getElementById("filtroTipo").addEventListener("change", renderPessoas);
-  </script>
 </body>
 </html>
