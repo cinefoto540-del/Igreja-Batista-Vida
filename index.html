@@ -173,6 +173,17 @@
             cursor: pointer;
         }
 
+        .btn-reset {
+            background-color: #991b1b;
+            color: #ffffff;
+            border: 1px solid #ef4444;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
         .public-list {
             list-style: none;
             max-height: 320px;
@@ -310,14 +321,13 @@
             color: #94a3b8;
         }
 
-        /* Estilo exclusivo na hora de imprimir o extrato */
         @media print {
             body {
                 background-color: #ffffff;
                 color: #000000;
                 padding: 10px;
             }
-            .form-card, .list-card, .btn-print, .admin-btn, .btn-status, .btn-del, footer, #avisoBox {
+            .form-card, .list-card, .btn-print, .btn-reset, .admin-btn, .btn-status, .btn-del, footer, #avisoBox {
                 display: none !important;
             }
             .counter-card, .admin-panel, .extrato-coluna, .admin-registro {
@@ -390,8 +400,9 @@
     <div class="admin-panel" id="painelAdmin">
         <div class="list-header">
             <h2>Extrato & Controle Admin</h2>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn-print" id="btnImprimir">🖨️ Imprimir Extrato</button>
+                <button type="button" class="btn-reset" id="btnZerarTudo">🗑️ Zerar Tudo</button>
                 <button type="button" class="admin-btn" id="btnSairAdmin">Sair</button>
             </div>
         </div>
@@ -557,6 +568,46 @@
         }
     }
 
+    async function zerarTudo() {
+        if (!modoAdmin) {
+            abrirAdmin();
+            if (!modoAdmin) return;
+        }
+
+        if (registros.length === 0) {
+            mostrarAviso("A lista já está zerada.");
+            return;
+        }
+
+        const confirmacao = confirm("Tem certeza que deseja ZERAR TODAS as confirmações e pagamentos para usar em um novo evento?");
+        if (!confirmacao) return;
+
+        const palavra = prompt("Digite ZERAR para confirmar a limpeza completa:");
+        if (palavra !== "ZERAR") {
+            mostrarAviso("Limpeza cancelada.", true);
+            return;
+        }
+
+        const dbUrl = obterUrlFirebase();
+
+        if (!dbUrl) {
+            registros = [];
+            localStorage.removeItem("ibv_virada_lista_v3");
+            renderizar();
+            mostrarAviso("Lista zerada com sucesso!");
+        } else {
+            try {
+                const resp = await fetch(`${dbUrl}/virada_confirmados.json`, { method: "DELETE" });
+                if (!resp.ok) throw new Error("Erro ao zerar no servidor");
+                registros = [];
+                renderizar();
+                mostrarAviso("Lista zerada para o próximo evento!");
+            } catch (e) {
+                mostrarAviso("Erro ao zerar os dados online.", true);
+            }
+        }
+    }
+
     function abrirAdmin() {
         if (modoAdmin) return;
         const senha = prompt("Digite a senha do Admin:");
@@ -687,6 +738,7 @@
     document.getElementById("btnAdmin").addEventListener("click", abrirAdmin);
     document.getElementById("btnSairAdmin").addEventListener("click", fecharAdmin);
     document.getElementById("btnImprimir").addEventListener("click", imprimirExtrato);
+    document.getElementById("btnZerarTudo").addEventListener("click", zerarTudo);
     document.getElementById("nomeInput").addEventListener("keypress", function(e) {
         if (e.key === "Enter") confirmarPresenca();
     });
