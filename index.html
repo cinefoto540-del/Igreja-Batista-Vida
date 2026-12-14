@@ -123,6 +123,13 @@
             border-color: #f59e0b;
         }
 
+        .nota-contato {
+            font-size: 13px;
+            color: #fcd34d;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
         .btn-confirm {
             width: 100%;
             height: 52px;
@@ -267,10 +274,28 @@
             margin-top: 3px;
         }
 
+        .reg-tel {
+            font-size: 13px;
+            color: #38bdf8;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
         .reg-acoes {
             display: flex;
+            flex-wrap: wrap;
             gap: 8px;
             align-items: center;
+        }
+
+        .btn-whats {
+            background-color: #25d366;
+            color: #052e16;
+            text-decoration: none;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 800;
         }
 
         .btn-status {
@@ -309,9 +334,10 @@
             color: #064e3b;
             font-weight: bold;
             text-align: center;
-            padding: 12px;
+            padding: 14px;
             border-radius: 10px;
             margin-bottom: 15px;
+            font-size: 15px;
         }
 
         footer {
@@ -327,7 +353,7 @@
                 color: #000000;
                 padding: 10px;
             }
-            .form-card, .list-card, .btn-print, .btn-reset, .admin-btn, .btn-status, .btn-del, footer, #avisoBox {
+            .form-card, .list-card, .btn-print, .btn-reset, .admin-btn, .btn-status, .btn-del, .btn-whats, footer, #avisoBox {
                 display: none !important;
             }
             .counter-card, .admin-panel, .extrato-coluna, .admin-registro {
@@ -336,7 +362,7 @@
                 border: 1px solid #000000 !important;
                 box-shadow: none !important;
             }
-            .counter-number, h1, h2, h3, .counter-label {
+            .counter-number, h1, h2, h3, .counter-label, .reg-tel {
                 color: #000000 !important;
             }
             .admin-panel {
@@ -370,6 +396,10 @@
             <input type="text" id="nomeInput" placeholder="Digite seu nome aqui...">
         </div>
         <div class="form-group">
+            <label for="telefoneInput">Seu Telefone / WhatsApp</label>
+            <input type="tel" id="telefoneInput" placeholder="Ex: (34) 99999-9999">
+        </div>
+        <div class="form-group">
             <label for="qtdSelect">Quantas pessoas vão (incluindo você)?</label>
             <select id="qtdSelect">
                 <option value="1">1 pessoa</option>
@@ -382,6 +412,7 @@
                 <option value="8">8 pessoas</option>
             </select>
         </div>
+        <p class="nota-contato">🔒 Seu telefone fica visível somente para a organização. Vamos entrar em contato com você.</p>
         <button type="button" class="btn-confirm" id="btnConfirmar">Confirmar Presença</button>
     </div>
 
@@ -418,7 +449,7 @@
             </div>
         </div>
 
-        <h3 style="font-size:14px; margin-bottom:10px; color:#e2e8f0;">Cadastros Atualizados</h3>
+        <h3 style="font-size:14px; margin-bottom:10px; color:#e2e8f0;">Cadastros Atualizados (com Telefone)</h3>
         <div id="listaAdminDetalhada"></div>
     </div>
 
@@ -444,15 +475,21 @@
         box.style.backgroundColor = erro ? "#ef4444" : "#10b981";
         box.style.color = erro ? "#ffffff" : "#064e3b";
         box.style.display = "block";
-        setTimeout(() => { box.style.display = "none"; }, 3500);
+        setTimeout(() => { box.style.display = "none"; }, 5000);
+    }
+
+    function limparNumeroWhats(telefone) {
+        const digitos = (telefone || "").replace(/\D/g, "");
+        if (!digitos) return "";
+        return digitos.startsWith("55") ? digitos : "55" + digitos;
     }
 
     async function carregarDados() {
         const dbUrl = obterUrlFirebase();
 
         if (!dbUrl) {
-            document.getElementById("statusConexao").textContent = "⚠️ Modo local (configure a URL do Firebase para salvar online)";
-            const local = localStorage.getItem("ibv_virada_lista_v3");
+            document.getElementById("statusConexao").textContent = "⚠️ Modo local";
+            const local = localStorage.getItem("ibv_virada_lista_v4");
             registros = local ? JSON.parse(local) : [];
             renderizar();
             return;
@@ -479,14 +516,22 @@
 
     async function confirmarPresenca() {
         const nomeEl = document.getElementById("nomeInput");
+        const telEl = document.getElementById("telefoneInput");
         const qtdEl = document.getElementById("qtdSelect");
 
         const nome = nomeEl.value.trim();
+        const telefone = telEl.value.trim();
         const qtd = parseInt(qtdEl.value, 10) || 1;
 
         if (nome.length < 2) {
             mostrarAviso("Por favor, digite seu nome primeiro.", true);
             nomeEl.focus();
+            return;
+        }
+
+        if (telefone.replace(/\D/g, "").length < 8) {
+            mostrarAviso("Por favor, informe um telefone com DDD.", true);
+            telEl.focus();
             return;
         }
 
@@ -496,6 +541,7 @@
 
         const novoRegistro = {
             nome: nome,
+            telefone: telefone,
             qtd: qtd,
             pago: false,
             dataHora: horaFormatada,
@@ -507,7 +553,7 @@
         if (!dbUrl) {
             novoRegistro.id = "local_" + Date.now();
             registros.unshift(novoRegistro);
-            localStorage.setItem("ibv_virada_lista_v3", JSON.stringify(registros));
+            localStorage.setItem("ibv_virada_lista_v4", JSON.stringify(registros));
             renderizar();
         } else {
             try {
@@ -525,8 +571,9 @@
         }
 
         nomeEl.value = "";
+        telEl.value = "";
         qtdEl.value = "1";
-        mostrarAviso(`Presença confirmada, ${nome}!`);
+        mostrarAviso(`Presença confirmada, ${nome}! Vamos entrar em contato com você.`);
     }
 
     async function alternarPagamento(id) {
@@ -538,7 +585,7 @@
 
         if (!dbUrl) {
             item.pago = novoEstadoPago;
-            localStorage.setItem("ibv_virada_lista_v3", JSON.stringify(registros));
+            localStorage.setItem("ibv_virada_lista_v4", JSON.stringify(registros));
             renderizar();
         } else {
             await fetch(`${dbUrl}/virada_confirmados/${id}.json`, {
@@ -556,7 +603,7 @@
 
         if (!dbUrl) {
             registros = registros.filter(r => r.id !== id);
-            localStorage.setItem("ibv_virada_lista_v3", JSON.stringify(registros));
+            localStorage.setItem("ibv_virada_lista_v4", JSON.stringify(registros));
             renderizar();
         } else {
             await fetch(`${dbUrl}/virada_confirmados/${id}.json`, { method: "DELETE" });
@@ -588,7 +635,7 @@
 
         if (!dbUrl) {
             registros = [];
-            localStorage.removeItem("ibv_virada_lista_v3");
+            localStorage.removeItem("ibv_virada_lista_v4");
             renderizar();
             mostrarAviso("Lista zerada com sucesso!");
         } else {
@@ -657,6 +704,7 @@
 
         totalPessoasEl.textContent = somaPessoas;
 
+        // Tela pública exibe SOMENTE os nomes (sem telefone e sem quantidade)
         if (registros.length === 0) {
             listaPublicaEl.innerHTML = '<li style="text-align:center; color:#94a3b8; padding:15px;">Nenhuma presença confirmada ainda.</li>';
         } else {
@@ -682,7 +730,7 @@
             ? '<li style="color:#94a3b8;">Nenhum marcado como pago</li>'
             : listaPagos.map(r => `
                 <li>
-                    <span>${escapeHtml(r.nome)}</span>
+                    <span>${escapeHtml(r.nome)}${r.telefone ? " • " + escapeHtml(r.telefone) : ""}</span>
                     <strong>${r.qtd} ${r.qtd > 1 ? "pessoas" : "pessoa"}</strong>
                 </li>
             `).join("");
@@ -691,7 +739,7 @@
             ? '<li style="color:#94a3b8;">Ninguém pendente</li>'
             : listaPendentes.map(r => `
                 <li>
-                    <span>${escapeHtml(r.nome)}</span>
+                    <span>${escapeHtml(r.nome)}${r.telefone ? " • " + escapeHtml(r.telefone) : ""}</span>
                     <strong>${r.qtd} ${r.qtd > 1 ? "pessoas" : "pessoa"}</strong>
                 </li>
             `).join("");
@@ -703,16 +751,21 @@
             detalhadaEl.innerHTML = registros.map(item => {
                 const qtd = parseInt(item.qtd, 10) || 1;
                 const estaPago = Boolean(item.pago);
+                const telTexto = item.telefone ? escapeHtml(item.telefone) : "Não informado";
+                const whatsNum = limparNumeroWhats(item.telefone);
+                const msgWhats = encodeURIComponent(`Olá ${item.nome}, paz do Senhor! Aqui é da Igreja Batista Vida sobre a sua confirmação (${qtd} ${qtd > 1 ? "pessoas" : "pessoa"}) para o Culto da Virada.`);
 
                 return `
                     <div class="admin-registro">
                         <div>
                             <strong>${escapeHtml(item.nome)}</strong>
+                            <div class="reg-tel">📞 ${telTexto}</div>
                             <div class="reg-detalhes">
                                 ${qtd} ${qtd > 1 ? "pessoas" : "pessoa"} • ${escapeHtml(item.dataHora || "")}
                             </div>
                         </div>
                         <div class="reg-acoes">
+                            ${whatsNum ? `<a class="btn-whats" href="https://wa.me/${whatsNum}?text=${msgWhats}" target="_blank" rel="noopener">📲 WhatsApp</a>` : ""}
                             <button type="button" class="btn-status ${estaPago ? "btn-pago" : "btn-pendente"}" onclick="alternarPagamento('${item.id}')">
                                 ${estaPago ? "✅ PAGO" : "⏳ MARCAR PAGO"}
                             </button>
@@ -736,6 +789,9 @@
     document.getElementById("btnImprimir").addEventListener("click", imprimirExtrato);
     document.getElementById("btnZerarTudo").addEventListener("click", zerarTudo);
     document.getElementById("nomeInput").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") confirmarPresenca();
+    });
+    document.getElementById("telefoneInput").addEventListener("keypress", function(e) {
         if (e.key === "Enter") confirmarPresenca();
     });
 
