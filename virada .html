@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culto da Virada - Igreja Batista Vida</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0b1120;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #332701;
+            color: #fcd34d;
+            border: 1px solid #f59e0b;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #fcd34d;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .counter-card {
+            background-color: #162035;
+            border: 2px solid #f59e0b;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .counter-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fcd34d;
+            font-weight: bold;
+        }
+
+        .counter-number {
+            font-size: 64px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+            margin: 8px 0;
+        }
+
+        .counter-sub {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .form-card, .list-card, .admin-panel {
+            background-color: #162035;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 7px;
+            color: #e2e8f0;
+        }
+
+        input, select {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 10px;
+            border: 2px solid #475569;
+            background-color: #0f172a;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+
+        .btn-confirm {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 10px;
+            background-color: #f59e0b;
+            color: #0b1120;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .list-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .admin-btn {
+            background-color: #0f172a;
+            border: 1px solid #64748b;
+            color: #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-print {
+            background-color: #38bdf8;
+            color: #082f49;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .public-list {
+            list-style: none;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .public-item {
+            padding: 11px 14px;
+            background-color: #0f172a;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .admin-panel {
+            display: none;
+            border-color: #10b981;
+        }
+
+        .admin-panel.ativo {
+            display: block;
+        }
+
+        .extrato-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .extrato-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .extrato-coluna {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .extrato-coluna h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .extrato-lista {
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .extrato-lista li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #1e293b;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .admin-registro {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reg-detalhes {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-top: 3px;
+        }
+
+        .reg-acoes {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-status {
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-pago {
+            background-color: #10b981;
+            color: #064e3b;
+        }
+
+        .btn-pendente {
+            background-color: #f59e0b;
+            color: #0b1120;
+        }
+
+        .btn-del {
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .aviso-box {
+            display: none;
+            background-color: #10b981;
+            color: #064e3b;
+            font-weight: bold;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* Estilo exclusivo na hora de imprimir o extrato */
+        @media print {
+            body {
+                background-color: #ffffff;
+                color: #000000;
+                padding: 10px;
+            }
+            .form-card, .list-card, .btn-print, .admin-btn, .btn-status, .btn-del, footer, #avisoBox {
+                display: none !important;
+            }
+            .counter-card, .admin-panel, .extrato-coluna, .admin-registro {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                border: 1px solid #000000 !important;
+                box-shadow: none !important;
+            }
+            .counter-number, h1, h2, h3, .counter-label {
+                color: #000000 !important;
+            }
+            .admin-panel {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="badge">✨ Culto da Virada • Ano Novo</div>
+        <h1>Igreja Batista Vida</h1>
+        <p>Confirme sua presença para celebrarmos juntos a chegada do novo ano!</p>
+    </header>
+
+    <div class="aviso-box" id="avisoBox"></div>
+
+    <!-- Contador Geral -->
+    <div class="counter-card">
+        <div class="counter-label">Pessoas Confirmadas</div>
+        <div class="counter-number" id="totalPessoas">0</div>
+        <div class="counter-sub" id="statusConexao">Conectando...</div>
+    </div>
+
+    <!-- Formulário de Cadastro -->
+    <div class="form-card">
+        <div class="form-group">
+            <label for="nomeInput">Seu Nome Completo</label>
+            <input type="text" id="nomeInput" placeholder="Digite seu nome aqui...">
+        </div>
+        <div class="form-group">
+            <label for="qtdSelect">Quantas pessoas vão (incluindo você)?</label>
+            <select id="qtdSelect">
+                <option value="1">1 pessoa</option>
+                <option value="2">2 pessoas</option>
+                <option value="3">3 pessoas</option>
+                <option value="4">4 pessoas</option>
+                <option value="5">5 pessoas</option>
+                <option value="6">6 pessoas</option>
+                <option value="7">7 pessoas</option>
+                <option value="8">8 pessoas</option>
+            </select>
+        </div>
+        <button type="button" class="btn-confirm" id="btnConfirmar">Confirmar Presença</button>
+    </div>
+
+    <!-- Lista Pública: Somente Nomes -->
+    <div class="list-card">
+        <div class="list-header">
+            <h2>Nomes Confirmados</h2>
+            <button type="button" class="admin-btn" id="btnAdmin">🔒 Admin</button>
+        </div>
+        <ul class="public-list" id="listaPublica">
+            <li style="text-align:center; color:#94a3b8; padding:15px;">Carregando...</li>
+        </ul>
+    </div>
+
+    <!-- Painel Exclusivo do Admin -->
+    <div class="admin-panel" id="painelAdmin">
+        <div class="list-header">
+            <h2>Extrato & Controle Admin</h2>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-print" id="btnImprimir">🖨️ Imprimir Extrato</button>
+                <button type="button" class="admin-btn" id="btnSairAdmin">Sair</button>
+            </div>
+        </div>
+
+        <div class="extrato-grid">
+            <div class="extrato-coluna">
+                <h3 style="color:#34d399;">✅ Quem Pagou (<span id="qtdPagos">0</span>)</h3>
+                <ul class="extrato-lista" id="extratoPagos"></ul>
+            </div>
+            <div class="extrato-coluna">
+                <h3 style="color:#fbbf24;">⏳ Quem Falta Pagar (<span id="qtdPendentes">0</span>)</h3>
+                <ul class="extrato-lista" id="extratoPendentes"></ul>
+            </div>
+        </div>
+
+        <h3 style="font-size:14px; margin-bottom:10px; color:#e2e8f0;">Cadastros Atualizados</h3>
+        <div id="listaAdminDetalhada"></div>
+    </div>
+
+    <footer>
+        Igreja Batista Vida • Que Deus abençoe seu novo ano!
+    </footer>
+</div>
+
+<script>
+    // =========================================================================
+    // COLE AQUI A URL DO SEU FIREBASE REALTIME DATABASE ANTES DE SUBIR NO GITHUB
+    // Exemplo: "https://seu-projeto-default-rtdb.firebaseio.com"
+    // =========================================================================
+    const FIREBASE_PADRAO = "";
+    const SENHA_ADMIN = "vida2026";
+
+    let modoAdmin = false;
+    let registros = [];
+
+    function obterUrlFirebase() {
+        return FIREBASE_PADRAO.trim().replace(/\/$/, '');
+    }
+
+    function mostrarAviso(texto, erro = false) {
+        const box = document.getElementById("avisoBox");
+        box.textContent = texto;
+        box.style.backgroundColor = erro ? "#ef4444" : "#10b981";
+        box.style.color = erro ? "#ffffff" : "#064e3b";
+        box.style.display = "block";
+        setTimeout(() => { box.style.display = "none"; }, 3500);
+    }
+
+    async function carregarDados() {
+        const dbUrl = obterUrlFirebase();
+
+        if (!dbUrl) {
+            document.getElementById("statusConexao").textContent = "⚠️ Modo local (configure a URL do Firebase para salvar online)";
+            const local = localStorage.getItem("ibv_virada_lista_v3");
+            registros = local ? JSON.parse(local) : [];
+            renderizar();
+            return;
+        }
+
+        try {
+            const resp = await fetch(`${dbUrl}/virada_confirmados.json`);
+            if (!resp.ok) throw new Error("Erro HTTP");
+            const data = await resp.json();
+
+            registros = [];
+            if (data) {
+                Object.keys(data).forEach(key => {
+                    registros.push({ id: key, ...data[key] });
+                });
+            }
+            registros.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            document.getElementById("statusConexao").textContent = "🟢 Atualizando automaticamente";
+            renderizar();
+        } catch (e) {
+            document.getElementById("statusConexao").textContent = "⚠️ Erro ao conectar com o banco de dados";
+        }
+    }
+
+    async function confirmarPresenca() {
+        const nomeEl = document.getElementById("nomeInput");
+        const qtdEl = document.getElementById("qtdSelect");
+
+        const nome = nomeEl.value.trim();
+        const qtd = parseInt(qtdEl.value, 10) || 1;
+
+        if (nome.length < 2) {
+            mostrarAviso("Por favor, digite seu nome primeiro.", true);
+            nomeEl.focus();
+            return;
+        }
+
+        const agora = new Date();
+        const horaFormatada = agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) +
+                              " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+        const novoRegistro = {
+            nome: nome,
+            qtd: qtd,
+            pago: false,
+            dataHora: horaFormatada,
+            timestamp: Date.now()
+        };
+
+        const dbUrl = obterUrlFirebase();
+
+        if (!dbUrl) {
+            novoRegistro.id = "local_" + Date.now();
+            registros.unshift(novoRegistro);
+            localStorage.setItem("ibv_virada_lista_v3", JSON.stringify(registros));
+            renderizar();
+        } else {
+            try {
+                const resp = await fetch(`${dbUrl}/virada_confirmados.json`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(novoRegistro)
+                });
+                if (!resp.ok) throw new Error("Erro ao salvar");
+                await carregarDados();
+            } catch (e) {
+                mostrarAviso("Erro ao salvar no banco de dados.", true);
+                return;
+            }
+        }
+
+        nomeEl.value = "";
+        qtdEl.value = "1";
+        mostrarAviso(`Presença confirmada, ${nome}!`);
+    }
+
+    async function alternarPagamento(id) {
+        const item = registros.find(r => r.id === id);
+        if (!item) return;
+
+        const novoEstadoPago = !Boolean(item.pago);
+        const dbUrl = obterUrlFirebase();
+
+        if (!dbUrl) {
+            item.pago = novoEstadoPago;
+            localStorage.setItem("ibv_virada_lista_v3", JSON.stringify(registros));
+            renderizar();
+        } else {
+            await fetch(`${dbUrl}/virada_confirmados/${id}.json`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ pago: novoEstadoPago })
+            });
+            await carregarDados();
+        }
+    }
+
+    async function removerRegistro(id) {
+        if (!confirm("Remover este registro definitivamente?")) return;
+        const dbUrl = obterUrlFirebase();
+
+        if (!dbUrl) {
+            registros = registros.filter(r => r.id !== id);
+            localStorage.setItem("ibv_virada_lista_v3", JSON.stringify(registros));
+            renderizar();
+        } else {
+            await fetch(`${dbUrl}/virada_confirmados/${id}.json`, { method: "DELETE" });
+            await carregarDados();
+        }
+    }
+
+    function abrirAdmin() {
+        if (modoAdmin) return;
+        const senha = prompt("Digite a senha do Admin:");
+        if (senha === SENHA_ADMIN) {
+            modoAdmin = true;
+            renderizar();
+        } else if (senha !== null) {
+            mostrarAviso("Senha incorreta!", true);
+        }
+    }
+
+    function fecharAdmin() {
+        modoAdmin = false;
+        renderizar();
+    }
+
+    function imprimirExtrato() {
+        if (!modoAdmin) {
+            abrirAdmin();
+            if (!modoAdmin) return;
+        }
+        window.print();
+    }
+
+    function renderizar() {
+        const listaPublicaEl = document.getElementById("listaPublica");
+        const totalPessoasEl = document.getElementById("totalPessoas");
+        const painelAdminEl = document.getElementById("painelAdmin");
+
+        let somaPessoas = 0;
+        let pessoasPagas = 0;
+        let pessoasPendentes = 0;
+
+        const listaPagos = [];
+        const listaPendentes = [];
+
+        registros.forEach(item => {
+            const qtd = parseInt(item.qtd, 10) || 1;
+            const estaPago = Boolean(item.pago);
+
+            somaPessoas += qtd;
+
+            if (estaPago) {
+                pessoasPagas += qtd;
+                listaPagos.push({ ...item, qtd });
+            } else {
+                pessoasPendentes += qtd;
+                listaPendentes.push({ ...item, qtd });
+            }
+        });
+
+        totalPessoasEl.textContent = somaPessoas;
+
+        if (registros.length === 0) {
+            listaPublicaEl.innerHTML = '<li style="text-align:center; color:#94a3b8; padding:15px;">Nenhuma presença confirmada ainda.</li>';
+        } else {
+            listaPublicaEl.innerHTML = registros
+                .map(item => `<li class="public-item">${escapeHtml(item.nome)}</li>`)
+                .join("");
+        }
+
+        if (!modoAdmin) {
+            painelAdminEl.classList.remove("ativo");
+            return;
+        }
+
+        painelAdminEl.classList.add("ativo");
+
+        document.getElementById("qtdPagos").textContent = pessoasPagas;
+        document.getElementById("qtdPendentes").textContent = pessoasPendentes;
+
+        const extratoPagosEl = document.getElementById("extratoPagos");
+        const extratoPendentesEl = document.getElementById("extratoPendentes");
+
+        extratoPagosEl.innerHTML = listaPagos.length === 0
+            ? '<li style="color:#94a3b8;">Nenhum marcado como pago</li>'
+            : listaPagos.map(r => `
+                <li>
+                    <span>${escapeHtml(r.nome)}</span>
+                    <strong>${r.qtd} ${r.qtd > 1 ? "pessoas" : "pessoa"}</strong>
+                </li>
+            `).join("");
+
+        extratoPendentesEl.innerHTML = listaPendentes.length === 0
+            ? '<li style="color:#94a3b8;">Ninguém pendente</li>'
+            : listaPendentes.map(r => `
+                <li>
+                    <span>${escapeHtml(r.nome)}</span>
+                    <strong>${r.qtd} ${r.qtd > 1 ? "pessoas" : "pessoa"}</strong>
+                </li>
+            `).join("");
+
+        const detalhadaEl = document.getElementById("listaAdminDetalhada");
+        if (registros.length === 0) {
+            detalhadaEl.innerHTML = '<p style="color:#94a3b8; font-size:13px;">Sem registros.</p>';
+        } else {
+            detalhadaEl.innerHTML = registros.map(item => {
+                const qtd = parseInt(item.qtd, 10) || 1;
+                const estaPago = Boolean(item.pago);
+
+                return `
+                    <div class="admin-registro">
+                        <div>
+                            <strong>${escapeHtml(item.nome)}</strong>
+                            <div class="reg-detalhes">
+                                ${qtd} ${qtd > 1 ? "pessoas" : "pessoa"} • ${escapeHtml(item.dataHora || "")}
+                            </div>
+                        </div>
+                        <div class="reg-acoes">
+                            <button type="button" class="btn-status ${estaPago ? "btn-pago" : "btn-pendente"}" onclick="alternarPagamento('${item.id}')">
+                                ${estaPago ? "✅ PAGO" : "⏳ MARCAR PAGO"}
+                            </button>
+                            <button type="button" class="btn-del" onclick="removerRegistro('${item.id}')">X</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    document.getElementById("btnConfirmar").addEventListener("click", confirmarPresenca);
+    document.getElementById("btnAdmin").addEventListener("click", abrirAdmin);
+    document.getElementById("btnSairAdmin").addEventListener("click", fecharAdmin);
+    document.getElementById("btnImprimir").addEventListener("click", imprimirExtrato);
+    document.getElementById("nomeInput").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") confirmarPresenca();
+    });
+
+    carregarDados();
+    setInterval(() => {
+        if (obterUrlFirebase()) carregarDados();
+    }, 5000);
+</script>
+
+</body>
+</html>
