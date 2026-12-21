@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -21,7 +22,7 @@
 
         .container {
             width: 100%;
-            max-width: 680px;
+            max-width: 740px;
             margin: 0 auto;
         }
 
@@ -154,7 +155,7 @@
         }
 
         .list-header h2 {
-            font-size: 16px;
+            font-size: 18px;
             font-weight: 700;
         }
 
@@ -172,6 +173,17 @@
         .btn-print {
             background-color: #38bdf8;
             color: #082f49;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-copy {
+            background-color: #a78bfa;
+            color: #1e1b4b;
             border: none;
             padding: 8px 14px;
             border-radius: 8px;
@@ -206,13 +218,151 @@
             font-size: 15px;
         }
 
+        /* PAINEL ADMIN */
         .admin-panel {
             display: none;
             border-color: #10b981;
+            border-width: 2px;
         }
 
         .admin-panel.ativo {
             display: block;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .financeiro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 560px) {
+            .admin-stats, .financeiro-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            background-color: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 14px;
+            padding: 15px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-card.stat-total { border-color: #38bdf8; }
+        .stat-card.stat-pagos { border-color: #10b981; }
+        .stat-card.stat-pendentes { border-color: #f59e0b; }
+
+        .stat-card.ativo-filtro {
+            background-color: #1e293b;
+            box-shadow: 0 0 0 2px #ffffff inset;
+        }
+
+        .stat-titulo {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .stat-numero {
+            font-size: 36px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        .fin-card {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .fin-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .fin-valor {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .fin-detalhe {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        .admin-filtros {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 18px;
+        }
+
+        .filtros-linha {
+            display: grid;
+            grid-template-columns: 1fr 160px;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 520px) {
+            .filtros-linha {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .filtro-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 90px;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background-color: #162035;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.ativo {
+            background-color: #f59e0b;
+            color: #0b1120;
+            border-color: #f59e0b;
         }
 
         .extrato-grid {
@@ -244,11 +394,11 @@
 
         .extrato-lista {
             list-style: none;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .extrato-lista li {
-            padding: 6px 0;
+            padding: 7px 0;
             border-bottom: 1px dashed #1e293b;
             display: flex;
             justify-content: space-between;
@@ -258,8 +408,9 @@
         .admin-registro {
             background-color: #0f172a;
             border: 1px solid #334155;
+            border-left: 5px solid #f59e0b;
             border-radius: 12px;
-            padding: 12px;
+            padding: 14px;
             margin-bottom: 10px;
             display: flex;
             flex-wrap: wrap;
@@ -268,6 +419,34 @@
             gap: 10px;
         }
 
+        .admin-registro.esta-pago {
+            border-left-color: #10b981;
+        }
+
+        .admin-registro.esta-parcial {
+            border-left-color: #a855f7;
+        }
+
+        .reg-nome {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .reg-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .badge-pix { background-color: #064e3b; color: #34d399; border: 1px solid #10b981; }
+        .badge-cartao { background-color: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6; }
+        .badge-parcial { background-color: #3b0764; color: #d8b4fe; border: 1px solid #a855f7; }
+
         .reg-detalhes {
             font-size: 13px;
             color: #cbd5e1;
@@ -275,7 +454,7 @@
         }
 
         .reg-tel {
-            font-size: 13px;
+            font-size: 14px;
             color: #38bdf8;
             font-weight: 600;
             margin-top: 3px;
@@ -284,7 +463,7 @@
         .reg-acoes {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
             align-items: center;
         }
 
@@ -293,7 +472,7 @@
             color: #052e16;
             text-decoration: none;
             border-radius: 8px;
-            padding: 8px 10px;
+            padding: 9px 11px;
             font-size: 12px;
             font-weight: 800;
         }
@@ -301,20 +480,30 @@
         .btn-status {
             border: none;
             border-radius: 8px;
-            padding: 8px 12px;
+            padding: 9px 11px;
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
         }
 
-        .btn-pago {
+        .btn-pix {
             background-color: #10b981;
             color: #064e3b;
         }
 
-        .btn-pendente {
-            background-color: #f59e0b;
-            color: #0b1120;
+        .btn-cartao {
+            background-color: #3b82f6;
+            color: #ffffff;
+        }
+
+        .btn-parcial {
+            background-color: #9333ea;
+            color: #ffffff;
+        }
+
+        .btn-desfazer {
+            background-color: #334155;
+            color: #e2e8f0;
         }
 
         .btn-del {
@@ -322,7 +511,7 @@
             color: #ffffff;
             border: none;
             border-radius: 8px;
-            padding: 8px 10px;
+            padding: 9px 11px;
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
@@ -330,14 +519,21 @@
 
         .aviso-box {
             display: none;
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            width: 90%;
+            max-width: 500px;
             background-color: #10b981;
             color: #064e3b;
             font-weight: bold;
             text-align: center;
             padding: 14px;
             border-radius: 10px;
-            margin-bottom: 15px;
             font-size: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
         }
 
         footer {
@@ -353,16 +549,16 @@
                 color: #000000;
                 padding: 10px;
             }
-            .form-card, .list-card, .btn-print, .btn-reset, .admin-btn, .btn-status, .btn-del, .btn-whats, footer, #avisoBox {
+            .form-card, .list-card, .admin-filtros, .btn-print, .btn-copy, .btn-reset, .admin-btn, .reg-acoes, footer, #avisoBox {
                 display: none !important;
             }
-            .counter-card, .admin-panel, .extrato-coluna, .admin-registro {
+            .counter-card, .admin-panel, .stat-card, .fin-card, .extrato-coluna, .admin-registro {
                 background-color: #ffffff !important;
                 color: #000000 !important;
                 border: 1px solid #000000 !important;
                 box-shadow: none !important;
             }
-            .counter-number, h1, h2, h3, .counter-label, .reg-tel {
+            .counter-number, .stat-numero, .fin-valor, h1, h2, h3, .counter-label, .reg-nome, .reg-tel, .fin-detalhe {
                 color: #000000 !important;
             }
             .admin-panel {
@@ -373,6 +569,8 @@
 </head>
 <body>
 
+<div class="aviso-box" id="avisoBox"></div>
+
 <div class="container">
     <header>
         <div class="badge">✨ Culto da Virada • Ano Novo</div>
@@ -380,9 +578,7 @@
         <p>Confirme sua presença para celebrarmos juntos a chegada do novo ano!</p>
     </header>
 
-    <div class="aviso-box" id="avisoBox"></div>
-
-    <!-- Contador Geral -->
+    <!-- Contador Geral Público -->
     <div class="counter-card">
         <div class="counter-label">Pessoas Confirmadas</div>
         <div class="counter-number" id="totalPessoas">0</div>
@@ -430,14 +626,79 @@
     <!-- Painel Exclusivo do Admin -->
     <div class="admin-panel" id="painelAdmin">
         <div class="list-header">
-            <h2>Extrato & Controle Admin</h2>
+            <h2>🛠️ Painel & Controle Admin</h2>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn-print" id="btnImprimir">🖨️ Imprimir Extrato</button>
+                <button type="button" class="btn-copy" id="btnCopiarResumo">📋 Copiar Resumo</button>
+                <button type="button" class="btn-print" id="btnImprimir">🖨️ Imprimir</button>
                 <button type="button" class="btn-reset" id="btnZerarTudo">🗑️ Zerar Tudo</button>
                 <button type="button" class="admin-btn" id="btnSairAdmin">Sair</button>
             </div>
         </div>
 
+        <!-- Botões de Painel (Totais Clicáveis) -->
+        <div class="admin-stats">
+            <button type="button" class="stat-card stat-total ativo-filtro" id="cardTodos" onclick="mudarFiltroStatus('todos')">
+                <div class="stat-titulo" style="color:#38bdf8;">👥 Total</div>
+                <div class="stat-numero" id="statTotalPessoas" style="color:#ffffff;">0</div>
+                <div class="stat-sub"><span id="statTotalCadastros">0</span> cadastros</div>
+            </button>
+
+            <button type="button" class="stat-card stat-pagos" id="cardPagos" onclick="mudarFiltroStatus('pagos')">
+                <div class="stat-titulo" style="color:#34d399;">✅ Pagaram</div>
+                <div class="stat-numero" id="statPagosPessoas" style="color:#34d399;">0</div>
+                <div class="stat-sub"><span id="statPagosCadastros">0</span> cadastros</div>
+            </button>
+
+            <button type="button" class="stat-card stat-pendentes" id="cardPendentes" onclick="mudarFiltroStatus('pendentes')">
+                <div class="stat-titulo" style="color:#fbbf24;">⏳ Falta Pagar</div>
+                <div class="stat-numero" id="statPendPessoas" style="color:#fbbf24;">0</div>
+                <div class="stat-sub"><span id="statPendCadastros">0</span> cadastros</div>
+            </button>
+        </div>
+
+        <!-- Resumo Financeiro -->
+        <div class="financeiro-grid">
+            <div class="fin-card" style="border-color:#10b981;">
+                <div class="fin-label" style="color:#34d399;">💰 Já Recebido (Caixa)</div>
+                <div class="fin-valor" id="finTotalRecebido" style="color:#34d399;">R$ 0,00</div>
+                <div class="fin-detalhe" id="finDetalheRecebido">
+                    Pix/Din (R$ 45): R$ 0,00<br>Cartão (R$ 50): R$ 0,00
+                </div>
+            </div>
+            <div class="fin-card" style="border-color:#f59e0b;">
+                <div class="fin-label" style="color:#fbbf24;">⏳ Falta Receber (base R$ 45)</div>
+                <div class="fin-valor" id="finTotalPendente" style="color:#fbbf24;">R$ 0,00</div>
+                <div class="fin-detalhe" id="finDetalhePendente">
+                    0 pessoas pendentes
+                </div>
+            </div>
+        </div>
+
+        <!-- Busca e Filtros -->
+        <div class="admin-filtros">
+            <div class="filtros-linha">
+                <input type="text" id="buscaAdmin" placeholder="🔍 Buscar por nome ou telefone...">
+                <select id="ordemAdmin">
+                    <option value="recentes">Mais recentes</option>
+                    <option value="nome">Ordem A-Z</option>
+                    <option value="qtd">Maior grupo</option>
+                </select>
+            </div>
+            <div class="filtro-tabs">
+                <button type="button" class="tab-btn ativo" id="tabTodos" onclick="mudarFiltroStatus('todos')">Todos</button>
+                <button type="button" class="tab-btn" id="tabPagos" onclick="mudarFiltroStatus('pagos')">✅ Só Pagos</button>
+                <button type="button" class="tab-btn" id="tabPendentes" onclick="mudarFiltroStatus('pendentes')">⏳ Só Pendentes</button>
+            </div>
+        </div>
+
+        <!-- Lista Detalhada Filtrada -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="font-size:15px; color:#e2e8f0;">Lista de Cadastros</h3>
+            <span id="contadorFiltro" style="font-size:13px; color:#94a3b8;"></span>
+        </div>
+        <div id="listaAdminDetalhada" style="margin-bottom: 20px;"></div>
+
+        <!-- Extrato Lado a Lado (Bom para Impressão) -->
         <div class="extrato-grid">
             <div class="extrato-coluna">
                 <h3 style="color:#34d399;">✅ Quem Pagou (<span id="qtdPagos">0</span>)</h3>
@@ -448,9 +709,6 @@
                 <ul class="extrato-lista" id="extratoPendentes"></ul>
             </div>
         </div>
-
-        <h3 style="font-size:14px; margin-bottom:10px; color:#e2e8f0;">Cadastros Atualizados (com Telefone)</h3>
-        <div id="listaAdminDetalhada"></div>
     </div>
 
     <footer>
@@ -461,12 +719,19 @@
 <script>
     const FIREBASE_PADRAO = "https://igreja-batista-vida-b184c-default-rtdb.firebaseio.com";
     const SENHA_ADMIN = "vida2026";
+    const VALOR_NORMAL = 45.00;
+    const VALOR_CARTAO = 50.00;
 
     let modoAdmin = false;
     let registros = [];
+    let filtroStatus = "todos"; // 'todos' | 'pagos' | 'pendentes'
 
     function obterUrlFirebase() {
         return FIREBASE_PADRAO.trim().replace(/\/$/, '');
+    }
+
+    function formatarMoeda(valor) {
+        return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
     function mostrarAviso(texto, erro = false) {
@@ -475,13 +740,27 @@
         box.style.backgroundColor = erro ? "#ef4444" : "#10b981";
         box.style.color = erro ? "#ffffff" : "#064e3b";
         box.style.display = "block";
-        setTimeout(() => { box.style.display = "none"; }, 5000);
+        setTimeout(() => { box.style.display = "none"; }, 4000);
     }
 
     function limparNumeroWhats(telefone) {
         const digitos = (telefone || "").replace(/\D/g, "");
         if (!digitos) return "";
         return digitos.startsWith("55") ? digitos : "55" + digitos;
+    }
+
+    function mudarFiltroStatus(novoFiltro) {
+        filtroStatus = novoFiltro;
+
+        document.getElementById("cardTodos").classList.toggle("ativo-filtro", filtroStatus === "todos");
+        document.getElementById("cardPagos").classList.toggle("ativo-filtro", filtroStatus === "pagos");
+        document.getElementById("cardPendentes").classList.toggle("ativo-filtro", filtroStatus === "pendentes");
+
+        document.getElementById("tabTodos").classList.toggle("ativo", filtroStatus === "todos");
+        document.getElementById("tabPagos").classList.toggle("ativo", filtroStatus === "pagos");
+        document.getElementById("tabPendentes").classList.toggle("ativo", filtroStatus === "pendentes");
+
+        renderizar();
     }
 
     async function carregarDados() {
@@ -544,6 +823,9 @@
             telefone: telefone,
             qtd: qtd,
             pago: false,
+            valorPago: 0,
+            formaPagamento: "",
+            valorUnitario: VALOR_NORMAL,
             dataHora: horaFormatada,
             timestamp: Date.now()
         };
@@ -576,24 +858,92 @@
         mostrarAviso(`Presença confirmada, ${nome}! Vamos entrar em contato com você.`);
     }
 
-    async function alternarPagamento(id) {
+    async function salvarNoBanco(id, dadosAtualizacao) {
         const item = registros.find(r => r.id === id);
         if (!item) return;
 
-        const novoEstadoPago = !Boolean(item.pago);
         const dbUrl = obterUrlFirebase();
-
         if (!dbUrl) {
-            item.pago = novoEstadoPago;
+            Object.assign(item, dadosAtualizacao);
             localStorage.setItem("ibv_virada_lista_v4", JSON.stringify(registros));
             renderizar();
         } else {
             await fetch(`${dbUrl}/virada_confirmados/${id}.json`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ pago: novoEstadoPago })
+                body: JSON.stringify(dadosAtualizacao)
             });
             await carregarDados();
+        }
+    }
+
+    async function definirPagamento(id, pago, forma = "") {
+        const item = registros.find(r => r.id === id);
+        if (!item) return;
+
+        const qtd = parseInt(item.qtd, 10) || 1;
+        const valorUnit = forma === "cartao" ? VALOR_CARTAO : VALOR_NORMAL;
+        const total = qtd * valorUnit;
+
+        const dadosAtualizacao = {
+            pago: pago,
+            valorPago: pago ? total : 0,
+            formaPagamento: pago ? forma : "",
+            valorUnitario: pago ? valorUnit : VALOR_NORMAL
+        };
+
+        await salvarNoBanco(id, dadosAtualizacao);
+
+        if (pago) {
+            const label = forma === "cartao" ? "Cartão (R$ 50)" : "Pix/Dinheiro (R$ 45)";
+            mostrarAviso(`${item.nome} marcado como PAGO no ${label}!`);
+        } else {
+            mostrarAviso(`${item.nome} voltou para PENDENTE.`);
+        }
+    }
+
+    async function definirPagamentoParcial(id) {
+        const item = registros.find(r => r.id === id);
+        if (!item) return;
+
+        const qtd = parseInt(item.qtd, 10) || 1;
+        const totalNormal = qtd * VALOR_NORMAL;
+        const jaPago = parseFloat(item.valorPago) || 0;
+
+        const resposta = prompt(
+            `${item.nome} (${qtd} ${qtd > 1 ? "pessoas" : "pessoa"} • Total normal: ${formatarMoeda(totalNormal)})\n\n` +
+            `Digite o valor TOTAL já pago até agora (ex: 90):`,
+            jaPago > 0 ? jaPago.toString() : ""
+        );
+        if (resposta === null) return;
+
+        const valor = parseFloat(resposta.replace(",", ".").replace(/[^\d.]/g, ""));
+        if (isNaN(valor) || valor < 0) {
+            mostrarAviso("Valor inválido!", true);
+            return;
+        }
+
+        const quitado = valor >= totalNormal;
+        const dadosAtualizacao = {
+            pago: quitado,
+            valorPago: valor,
+            formaPagamento: valor > 0 ? "parcial" : "",
+            valorUnitario: VALOR_NORMAL
+        };
+
+        if (quitado) {
+            dadosAtualizacao.formaPagamento = "pix";
+        }
+
+        await salvarNoBanco(id, dadosAtualizacao);
+
+        if (quitado) {
+            mostrarAviso(`${item.nome} QUITADO! Total pago: ${formatarMoeda(valor)}`);
+        } else if (valor > 0) {
+            const falta = totalNormal - valor;
+            mostrarAviso(`Sinal de ${formatarMoeda(valor)} salvo! Falta ${formatarMoeda(falta)}.`);
+        } else {
+            mostrarAviso(`${item.nome} voltou para PENDENTE.`);
         }
     }
 
@@ -651,12 +1001,68 @@
         }
     }
 
+    function copiarResumoWhats() {
+        let totalPessoas = 0, pagos = 0, pendentes = 0;
+        let valorPix = 0, valorCartao = 0, valorPendente = 0;
+        const nomesPagos = [];
+        const nomesPend = [];
+
+        registros.forEach(item => {
+            const qtd = parseInt(item.qtd, 10) || 1;
+            const totalNormal = qtd * VALOR_NORMAL;
+            const ehCartao = item.formaPagamento === "cartao";
+            const valorJaPago = item.pago
+                ? (parseFloat(item.valorPago) || (qtd * (ehCartao ? VALOR_CARTAO : VALOR_NORMAL)))
+                : (parseFloat(item.valorPago) || 0);
+
+            totalPessoas += qtd;
+
+            if (item.pago) {
+                pagos += qtd;
+                if (ehCartao) valorCartao += valorJaPago;
+                else valorPix += valorJaPago;
+                nomesPagos.push(`- ${item.nome} (${qtd}) [${ehCartao ? "Cartão" : "Pix/Din"}: ${formatarMoeda(valorJaPago)}]`);
+            } else {
+                pendentes += qtd;
+                valorPix += valorJaPago;
+                const falta = Math.max(0, totalNormal - valorJaPago);
+                valorPendente += falta;
+                if (valorJaPago > 0) {
+                    nomesPend.push(`- ${item.nome} (${qtd}) [Pagou: ${formatarMoeda(valorJaPago)} | Falta: ${formatarMoeda(falta)}]`);
+                } else {
+                    nomesPend.push(`- ${item.nome} (${qtd}) [Falta: ${formatarMoeda(falta)}]`);
+                }
+            }
+        });
+
+        const totalCaixa = valorPix + valorCartao;
+
+        const texto = `📊 *RESUMO CULTO DA VIRADA*\n` +
+                      `👥 Total Confirmado: ${totalPessoas} pessoas\n` +
+                      `✅ Quitados: ${pagos} pessoas\n` +
+                      `⏳ Pendentes/Parciais: ${pendentes} pessoas\n\n` +
+                      `💰 *FINANCEIRO:*\n` +
+                      `• Já Recebido (Caixa): ${formatarMoeda(totalCaixa)}\n` +
+                      `  - Pix/Dinheiro (incl. sinais): ${formatarMoeda(valorPix)}\n` +
+                      `  - Cartão (R$ 50): ${formatarMoeda(valorCartao)}\n` +
+                      `• Falta Receber (base R$ 45): ${formatarMoeda(valorPendente)}\n\n` +
+                      `*✅ PAGOS:*\n${nomesPagos.join("\n") || "Nenhum"}\n\n` +
+                      `*⏳ PENDENTES:*\n${nomesPend.join("\n") || "Nenhum"}`;
+
+        navigator.clipboard.writeText(texto).then(() => {
+            mostrarAviso("Resumo copiado! Só colar no WhatsApp.");
+        }).catch(() => {
+            mostrarAviso("Não foi possível copiar automaticamente.", true);
+        });
+    }
+
     function abrirAdmin() {
         if (modoAdmin) return;
         const senha = prompt("Digite a senha do Admin:");
         if (senha === SENHA_ADMIN) {
             modoAdmin = true;
             renderizar();
+            document.getElementById("painelAdmin").scrollIntoView({ behavior: "smooth" });
         } else if (senha !== null) {
             mostrarAviso("Senha incorreta!", true);
         }
@@ -683,6 +1089,11 @@
         let somaPessoas = 0;
         let pessoasPagas = 0;
         let pessoasPendentes = 0;
+        let cadastrosPagos = 0;
+        let cadastrosPendentes = 0;
+        let valorPix = 0;
+        let valorCartao = 0;
+        let valorPendente = 0;
 
         const listaPagos = [];
         const listaPendentes = [];
@@ -690,21 +1101,33 @@
         registros.forEach(item => {
             const qtd = parseInt(item.qtd, 10) || 1;
             const estaPago = Boolean(item.pago);
+            const ehCartao = item.formaPagamento === "cartao";
+            const totalNormal = qtd * VALOR_NORMAL;
+            const valorJaPago = estaPago
+                ? (parseFloat(item.valorPago) || (qtd * (ehCartao ? VALOR_CARTAO : VALOR_NORMAL)))
+                : (parseFloat(item.valorPago) || 0);
 
             somaPessoas += qtd;
 
             if (estaPago) {
                 pessoasPagas += qtd;
-                listaPagos.push({ ...item, qtd });
+                cadastrosPagos++;
+                if (ehCartao) valorCartao += valorJaPago;
+                else valorPix += valorJaPago;
+                listaPagos.push({ ...item, qtd, subtotal: valorJaPago, ehCartao });
             } else {
                 pessoasPendentes += qtd;
-                listaPendentes.push({ ...item, qtd });
+                cadastrosPendentes++;
+                valorPix += valorJaPago;
+                const falta = Math.max(0, totalNormal - valorJaPago);
+                valorPendente += falta;
+                listaPendentes.push({ ...item, qtd, valorJaPago, falta });
             }
         });
 
         totalPessoasEl.textContent = somaPessoas;
 
-        // Tela pública exibe SOMENTE os nomes (sem telefone e sem quantidade)
+        // Tela pública exibe SOMENTE os nomes
         if (registros.length === 0) {
             listaPublicaEl.innerHTML = '<li style="text-align:center; color:#94a3b8; padding:15px;">Nenhuma presença confirmada ainda.</li>';
         } else {
@@ -720,9 +1143,122 @@
 
         painelAdminEl.classList.add("ativo");
 
+        // Atualiza Cards do Painel
+        document.getElementById("statTotalPessoas").textContent = somaPessoas;
+        document.getElementById("statTotalCadastros").textContent = registros.length;
+        document.getElementById("statPagosPessoas").textContent = pessoasPagas;
+        document.getElementById("statPagosCadastros").textContent = cadastrosPagos;
+        document.getElementById("statPendPessoas").textContent = pessoasPendentes;
+        document.getElementById("statPendCadastros").textContent = cadastrosPendentes;
+
+        // Atualiza Financeiro
+        const totalRecebido = valorPix + valorCartao;
+        document.getElementById("finTotalRecebido").textContent = formatarMoeda(totalRecebido);
+        document.getElementById("finDetalheRecebido").innerHTML =
+            `Pix/Din (incl. sinais): <strong>${formatarMoeda(valorPix)}</strong><br>` +
+            `Cartão (R$ 50): <strong>${formatarMoeda(valorCartao)}</strong>`;
+
+        document.getElementById("finTotalPendente").textContent = formatarMoeda(valorPendente);
+        document.getElementById("finDetalhePendente").textContent =
+            `${pessoasPendentes} ${pessoasPendentes === 1 ? "pessoa pendente/parcial" : "pessoas pendentes/parciais"}`;
+
         document.getElementById("qtdPagos").textContent = pessoasPagas;
         document.getElementById("qtdPendentes").textContent = pessoasPendentes;
 
+        // Aplica busca e filtros na lista detalhada
+        const termoBusca = (document.getElementById("buscaAdmin").value || "").toLowerCase().trim();
+        const ordem = document.getElementById("ordemAdmin").value;
+
+        let filtrados = registros.filter(item => {
+            const estaPago = Boolean(item.pago);
+            if (filtroStatus === "pagos" && !estaPago) return false;
+            if (filtroStatus === "pendentes" && estaPago) return false;
+
+            if (termoBusca) {
+                const nomeMatch = (item.nome || "").toLowerCase().includes(termoBusca);
+                const telMatch = (item.telefone || "").toLowerCase().includes(termoBusca);
+                return nomeMatch || telMatch;
+            }
+            return true;
+        });
+
+        if (ordem === "nome") {
+            filtrados.sort((a, b) => (a.nome || "").localeCompare(b.nome || "", "pt-BR"));
+        } else if (ordem === "qtd") {
+            filtrados.sort((a, b) => (parseInt(b.qtd, 10) || 1) - (parseInt(a.qtd, 10) || 1));
+        } else {
+            filtrados.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        }
+
+        document.getElementById("contadorFiltro").textContent = `Mostrando ${filtrados.length} de ${registros.length}`;
+
+        const detalhadaEl = document.getElementById("listaAdminDetalhada");
+        if (filtrados.length === 0) {
+            detalhadaEl.innerHTML = '<p style="color:#94a3b8; font-size:14px; text-align:center; padding:16px; background:#0f172a; border-radius:10px;">Nenhum registro encontrado para esse filtro.</p>';
+        } else {
+            detalhadaEl.innerHTML = filtrados.map(item => {
+                const qtd = parseInt(item.qtd, 10) || 1;
+                const estaPago = Boolean(item.pago);
+                const ehCartao = item.formaPagamento === "cartao";
+                const totalNormal = qtd * VALOR_NORMAL;
+                const valorJaPago = estaPago
+                    ? (parseFloat(item.valorPago) || (qtd * (ehCartao ? VALOR_CARTAO : VALOR_NORMAL)))
+                    : (parseFloat(item.valorPago) || 0);
+                const ehParcial = !estaPago && valorJaPago > 0;
+                const falta = Math.max(0, totalNormal - valorJaPago);
+
+                let valorExibido = "";
+                if (estaPago) {
+                    valorExibido = `Pago: ${formatarMoeda(valorJaPago)}`;
+                } else if (ehParcial) {
+                    valorExibido = `<strong style="color:#d8b4fe;">Pago: ${formatarMoeda(valorJaPago)} • Falta: ${formatarMoeda(falta)}</strong>`;
+                } else {
+                    valorExibido = `${formatarMoeda(totalNormal)} (ou ${formatarMoeda(qtd * VALOR_CARTAO)} cartão)`;
+                }
+
+                let badgeHtml = "";
+                if (estaPago) {
+                    badgeHtml = ehCartao
+                        ? `<span class="reg-badge badge-cartao">CARTÃO</span>`
+                        : `<span class="reg-badge badge-pix">PIX/DIN</span>`;
+                } else if (ehParcial) {
+                    badgeHtml = `<span class="reg-badge badge-parcial">PARCIAL</span>`;
+                }
+
+                const telTexto = item.telefone ? escapeHtml(item.telefone) : "Não informado";
+                const whatsNum = limparNumeroWhats(item.telefone);
+                const msgWhats = encodeURIComponent(
+                    ehParcial
+                        ? `Olá ${item.nome}, paz do Senhor! Aqui é da Igreja Batista Vida sobre o Culto da Virada (${qtd} pessoas). Já recebemos ${formatarMoeda(valorJaPago)} e ficou faltando ${formatarMoeda(falta)}.`
+                        : `Olá ${item.nome}, paz do Senhor! Aqui é da Igreja Batista Vida sobre a sua confirmação (${qtd} ${qtd > 1 ? "pessoas" : "pessoa"}) para o Culto da Virada. Valor: R$ 45,00 por pessoa (Pix/Dinheiro) ou R$ 50,00 no cartão.`
+                );
+
+                const botoesPagamento = estaPago
+                    ? `<button type="button" class="btn-status btn-desfazer" onclick="definirPagamento('${item.id}', false)">↩️ Pendente</button>`
+                    : `<button type="button" class="btn-status btn-pix" onclick="definirPagamento('${item.id}', true, 'pix')">✅ PIX/DIN R$45</button>
+                       <button type="button" class="btn-status btn-cartao" onclick="definirPagamento('${item.id}', true, 'cartao')">💳 CARTÃO R$50</button>
+                       <button type="button" class="btn-status btn-parcial" onclick="definirPagamentoParcial('${item.id}')">💲 Parcial</button>`;
+
+                return `
+                    <div class="admin-registro ${estaPago ? "esta-pago" : (ehParcial ? "esta-parcial" : "")}">
+                        <div>
+                            <div class="reg-nome">${escapeHtml(item.nome)} ${badgeHtml}</div>
+                            <div class="reg-tel">📞 ${telTexto}</div>
+                            <div class="reg-detalhes">
+                                <strong>${qtd} ${qtd > 1 ? "pessoas" : "pessoa"}</strong> • ${valorExibido} • ${escapeHtml(item.dataHora || "")}
+                            </div>
+                        </div>
+                        <div class="reg-acoes">
+                            ${whatsNum ? `<a class="btn-whats" href="https://wa.me/${whatsNum}?text=${msgWhats}" target="_blank" rel="noopener">📲 WhatsApp</a>` : ""}
+                            ${botoesPagamento}
+                            <button type="button" class="btn-del" onclick="removerRegistro('${item.id}')" title="Excluir">X</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Extrato resumido lado a lado
         const extratoPagosEl = document.getElementById("extratoPagos");
         const extratoPendentesEl = document.getElementById("extratoPendentes");
 
@@ -730,8 +1266,8 @@
             ? '<li style="color:#94a3b8;">Nenhum marcado como pago</li>'
             : listaPagos.map(r => `
                 <li>
-                    <span>${escapeHtml(r.nome)}${r.telefone ? " • " + escapeHtml(r.telefone) : ""}</span>
-                    <strong>${r.qtd} ${r.qtd > 1 ? "pessoas" : "pessoa"}</strong>
+                    <span>${escapeHtml(r.nome)} (${r.ehCartao ? "Cartão" : "Pix/Din"})</span>
+                    <strong>${r.qtd}p • ${formatarMoeda(r.subtotal)}</strong>
                 </li>
             `).join("");
 
@@ -739,42 +1275,10 @@
             ? '<li style="color:#94a3b8;">Ninguém pendente</li>'
             : listaPendentes.map(r => `
                 <li>
-                    <span>${escapeHtml(r.nome)}${r.telefone ? " • " + escapeHtml(r.telefone) : ""}</span>
-                    <strong>${r.qtd} ${r.qtd > 1 ? "pessoas" : "pessoa"}</strong>
+                    <span>${escapeHtml(r.nome)}${r.valorJaPago > 0 ? " (Parcial)" : ""}</span>
+                    <strong>${r.qtd}p • Falta ${formatarMoeda(r.falta)}</strong>
                 </li>
             `).join("");
-
-        const detalhadaEl = document.getElementById("listaAdminDetalhada");
-        if (registros.length === 0) {
-            detalhadaEl.innerHTML = '<p style="color:#94a3b8; font-size:13px;">Sem registros.</p>';
-        } else {
-            detalhadaEl.innerHTML = registros.map(item => {
-                const qtd = parseInt(item.qtd, 10) || 1;
-                const estaPago = Boolean(item.pago);
-                const telTexto = item.telefone ? escapeHtml(item.telefone) : "Não informado";
-                const whatsNum = limparNumeroWhats(item.telefone);
-                const msgWhats = encodeURIComponent(`Olá ${item.nome}, paz do Senhor! Aqui é da Igreja Batista Vida sobre a sua confirmação (${qtd} ${qtd > 1 ? "pessoas" : "pessoa"}) para o Culto da Virada.`);
-
-                return `
-                    <div class="admin-registro">
-                        <div>
-                            <strong>${escapeHtml(item.nome)}</strong>
-                            <div class="reg-tel">📞 ${telTexto}</div>
-                            <div class="reg-detalhes">
-                                ${qtd} ${qtd > 1 ? "pessoas" : "pessoa"} • ${escapeHtml(item.dataHora || "")}
-                            </div>
-                        </div>
-                        <div class="reg-acoes">
-                            ${whatsNum ? `<a class="btn-whats" href="https://wa.me/${whatsNum}?text=${msgWhats}" target="_blank" rel="noopener">📲 WhatsApp</a>` : ""}
-                            <button type="button" class="btn-status ${estaPago ? "btn-pago" : "btn-pendente"}" onclick="alternarPagamento('${item.id}')">
-                                ${estaPago ? "✅ PAGO" : "⏳ MARCAR PAGO"}
-                            </button>
-                            <button type="button" class="btn-del" onclick="removerRegistro('${item.id}')">X</button>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        }
     }
 
     function escapeHtml(text) {
@@ -787,7 +1291,12 @@
     document.getElementById("btnAdmin").addEventListener("click", abrirAdmin);
     document.getElementById("btnSairAdmin").addEventListener("click", fecharAdmin);
     document.getElementById("btnImprimir").addEventListener("click", imprimirExtrato);
+    document.getElementById("btnCopiarResumo").addEventListener("click", copiarResumoWhats);
     document.getElementById("btnZerarTudo").addEventListener("click", zerarTudo);
+
+    document.getElementById("buscaAdmin").addEventListener("input", renderizar);
+    document.getElementById("ordemAdmin").addEventListener("change", renderizar);
+
     document.getElementById("nomeInput").addEventListener("keypress", function(e) {
         if (e.key === "Enter") confirmarPresenca();
     });
@@ -803,3 +1312,4 @@
 
 </body>
 </html>
+
