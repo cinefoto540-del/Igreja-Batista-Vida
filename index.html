@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -447,6 +446,17 @@
         .badge-cartao { background-color: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6; }
         .badge-parcial { background-color: #3b0764; color: #d8b4fe; border: 1px solid #a855f7; }
 
+        .selo-pago-fixo {
+            display: inline-block;
+            background-color: #064e3b;
+            color: #34d399;
+            border: 1px solid #10b981;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
         .reg-detalhes {
             font-size: 13px;
             color: #cbd5e1;
@@ -477,6 +487,16 @@
             font-weight: 800;
         }
 
+        .btn-recibo {
+            background-color: #16a34a;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
         .btn-status {
             border: none;
             border-radius: 8px;
@@ -499,11 +519,6 @@
         .btn-parcial {
             background-color: #9333ea;
             color: #ffffff;
-        }
-
-        .btn-desfazer {
-            background-color: #334155;
-            color: #e2e8f0;
         }
 
         .btn-del {
@@ -897,8 +912,6 @@
         if (pago) {
             const label = forma === "cartao" ? "Cartão (R$ 50)" : "Pix/Dinheiro (R$ 45)";
             mostrarAviso(`${item.nome} marcado como PAGO no ${label}!`);
-        } else {
-            mostrarAviso(`${item.nome} voltou para PENDENTE.`);
         }
     }
 
@@ -927,13 +940,9 @@
         const dadosAtualizacao = {
             pago: quitado,
             valorPago: valor,
-            formaPagamento: valor > 0 ? "parcial" : "",
+            formaPagamento: quitado ? "pix" : (valor > 0 ? "parcial" : ""),
             valorUnitario: VALOR_NORMAL
         };
-
-        if (quitado) {
-            dadosAtualizacao.formaPagamento = "pix";
-        }
 
         await salvarNoBanco(id, dadosAtualizacao);
 
@@ -1227,17 +1236,54 @@
 
                 const telTexto = item.telefone ? escapeHtml(item.telefone) : "Não informado";
                 const whatsNum = limparNumeroWhats(item.telefone);
-                const msgWhats = encodeURIComponent(
-                    ehParcial
-                        ? `Olá ${item.nome}, paz do Senhor! Aqui é da Igreja Batista Vida sobre o Culto da Virada (${qtd} pessoas). Já recebemos ${formatarMoeda(valorJaPago)} e ficou faltando ${formatarMoeda(falta)}.`
-                        : `Olá ${item.nome}, paz do Senhor! Aqui é da Igreja Batista Vida sobre a sua confirmação (${qtd} ${qtd > 1 ? "pessoas" : "pessoa"}) para o Culto da Virada. Valor: R$ 45,00 por pessoa (Pix/Dinheiro) ou R$ 50,00 no cartão.`
+
+                // Mensagem de Recibo / Cobrança
+                const msgReciboPago = encodeURIComponent(
+                    `🧾 *COMPROVANTE DE PAGAMENTO*\n` +
+                    `*Igreja Batista Vida • Culto da Virada*\n\n` +
+                    `👤 Nome: *${item.nome}*\n` +
+                    `👥 Quantidade: ${qtd} ${qtd > 1 ? "pessoas" : "pessoa"}\n` +
+                    `💰 Valor Pago: *${formatarMoeda(valorJaPago)}*\n` +
+                    `💳 Forma: ${ehCartao ? "Cartão" : "Pix / Dinheiro"}\n` +
+                    `✅ Status: *QUITADO*\n\n` +
+                    `Deus abençoe! Nos vemos no Culto da Virada! 🙌`
                 );
 
-                const botoesPagamento = estaPago
-                    ? `<button type="button" class="btn-status btn-desfazer" onclick="definirPagamento('${item.id}', false)">↩️ Pendente</button>`
-                    : `<button type="button" class="btn-status btn-pix" onclick="definirPagamento('${item.id}', true, 'pix')">✅ PIX/DIN R$45</button>
-                       <button type="button" class="btn-status btn-cartao" onclick="definirPagamento('${item.id}', true, 'cartao')">💳 CARTÃO R$50</button>
-                       <button type="button" class="btn-status btn-parcial" onclick="definirPagamentoParcial('${item.id}')">💲 Parcial</button>`;
+                const msgReciboParcial = encodeURIComponent(
+                    `🧾 *RECIBO DE PAGAMENTO PARCIAL*\n` +
+                    `*Igreja Batista Vida • Culto da Virada*\n\n` +
+                    `👤 Nome: *${item.nome}*\n` +
+                    `👥 Quantidade: ${qtd} ${qtd > 1 ? "pessoas" : "pessoa"}\n` +
+                    `✅ Valor já pago: *${formatarMoeda(valorJaPago)}*\n` +
+                    `⏳ Valor restante: *${formatarMoeda(falta)}*\n\n` +
+                    `Obrigado! Qualquer dúvida estamos à disposição. Deus abençoe! 🙌`
+                );
+
+                const msgCobranca = encodeURIComponent(
+                    `Olá ${item.nome}, paz do Senhor! Aqui é da Igreja Batista Vida sobre a sua confirmação (${qtd} ${qtd > 1 ? "pessoas" : "pessoa"}) para o Culto da Virada. Valor: R$ 45,00 por pessoa (Pix/Dinheiro) ou R$ 50,00 no cartão.`
+                );
+
+                let botoesAcao = "";
+                if (estaPago) {
+                    botoesAcao = `
+                        <span class="selo-pago-fixo">✅ PAGO</span>
+                        ${whatsNum ? `<a class="btn-recibo" href="https://wa.me/${whatsNum}?text=${msgReciboPago}" target="_blank" rel="noopener">🧾 Recibo ZAP</a>` : ""}
+                    `;
+                } else if (ehParcial) {
+                    botoesAcao = `
+                        ${whatsNum ? `<a class="btn-recibo" href="https://wa.me/${whatsNum}?text=${msgReciboParcial}" target="_blank" rel="noopener">🧾 Recibo ZAP</a>` : ""}
+                        <button type="button" class="btn-status btn-pix" onclick="definirPagamento('${item.id}', true, 'pix')">✅ PIX/DIN R$45</button>
+                        <button type="button" class="btn-status btn-cartao" onclick="definirPagamento('${item.id}', true, 'cartao')">💳 CARTÃO R$50</button>
+                        <button type="button" class="btn-status btn-parcial" onclick="definirPagamentoParcial('${item.id}')">💲 Parcial</button>
+                    `;
+                } else {
+                    botoesAcao = `
+                        ${whatsNum ? `<a class="btn-whats" href="https://wa.me/${whatsNum}?text=${msgCobranca}" target="_blank" rel="noopener">📲 WhatsApp</a>` : ""}
+                        <button type="button" class="btn-status btn-pix" onclick="definirPagamento('${item.id}', true, 'pix')">✅ PIX/DIN R$45</button>
+                        <button type="button" class="btn-status btn-cartao" onclick="definirPagamento('${item.id}', true, 'cartao')">💳 CARTÃO R$50</button>
+                        <button type="button" class="btn-status btn-parcial" onclick="definirPagamentoParcial('${item.id}')">💲 Parcial</button>
+                    `;
+                }
 
                 return `
                     <div class="admin-registro ${estaPago ? "esta-pago" : (ehParcial ? "esta-parcial" : "")}">
@@ -1249,8 +1295,7 @@
                             </div>
                         </div>
                         <div class="reg-acoes">
-                            ${whatsNum ? `<a class="btn-whats" href="https://wa.me/${whatsNum}?text=${msgWhats}" target="_blank" rel="noopener">📲 WhatsApp</a>` : ""}
-                            ${botoesPagamento}
+                            ${botoesAcao}
                             <button type="button" class="btn-del" onclick="removerRegistro('${item.id}')" title="Excluir">X</button>
                         </div>
                     </div>
@@ -1312,4 +1357,3 @@
 
 </body>
 </html>
-
