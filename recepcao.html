@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recepção & Check-in • Culto da Virada</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0b1120;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #064e3b;
+            color: #34d399;
+            border: 1px solid #10b981;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #fcd34d;
+        }
+
+        /* Painel de Progresso */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stat-box {
+            background-color: #162035;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .stat-box.destaque {
+            border-color: #10b981;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .stat-num {
+            font-size: 28px;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+
+        .progress-container {
+            background-color: #1e293b;
+            border-radius: 999px;
+            height: 10px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #10b981, #34d399);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Busca e Filtros */
+        .controls-card {
+            background-color: #162035;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 16px;
+            position: sticky;
+            top: 10px;
+            z-index: 10;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .search-input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 10px;
+            border: 2px solid #475569;
+            background-color: #0f172a;
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #fcd34d;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 9px 6px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.ativo {
+            background-color: #fcd34d;
+            color: #0b1120;
+            border-color: #fcd34d;
+        }
+
+        /* Lista de Convidados */
+        .guest-card {
+            background-color: #162035;
+            border: 1px solid #334155;
+            border-left: 5px solid #475569;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .guest-card.status-chegou {
+            border-left-color: #10b981;
+            background-color: #0f2922;
+        }
+
+        .guest-card.status-parcial {
+            border-left-color: #f59e0b;
+            background-color: #272011;
+        }
+
+        .guest-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .guest-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .guest-info {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-top: 3px;
+        }
+
+        .pay-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .pay-ok {
+            background-color: #064e3b;
+            color: #34d399;
+            border: 1px solid #10b981;
+        }
+
+        .pay-pend {
+            background-color: #451a03;
+            color: #fbbf24;
+            border: 1px solid #f59e0b;
+        }
+
+        .guest-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #334155;
+        }
+
+        .checkin-counter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            border: none;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-minus {
+            background-color: #334155;
+            color: #ffffff;
+        }
+
+        .btn-plus {
+            background-color: #38bdf8;
+            color: #082f49;
+        }
+
+        .count-display {
+            font-size: 16px;
+            font-weight: 800;
+            min-width: 58px;
+            text-align: center;
+            color: #fcd34d;
+        }
+
+        .btn-checkin-all {
+            flex: 1;
+            min-width: 140px;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-marcar {
+            background-color: #10b981;
+            color: #052e16;
+        }
+
+        .btn-desfazer {
+            background-color: #334155;
+            color: #f8fafc;
+        }
+
+        .status-sync {
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 16px;
+        }
+
+        .toast {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #10b981;
+            color: #052e16;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 14px;
+            z-index: 999;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="container">
+    <header>
+        <div class="badge">🚪 Modo Recepção / Check-in</div>
+        <h1>Igreja Batista Vida • Culto da Virada</h1>
+    </header>
+
+    <!-- Resumo de Chegada -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-label">Esperados</div>
+            <div class="stat-num" id="statEsperados">0</div>
+        </div>
+        <div class="stat-box destaque">
+            <div class="stat-label" style="color:#34d399;">Presentes</div>
+            <div class="stat-num" id="statPresentes" style="color:#34d399;">0</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label" style="color:#fbbf24;">Falta Chegar</div>
+            <div class="stat-num" id="statFaltam" style="color:#fbbf24;">0</div>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Busca e Filtros -->
+    <div class="controls-card">
+        <input type="text" id="buscaInput" class="search-input" placeholder="🔍 Digite o nome ou telefone...">
+        <div class="tabs">
+            <button type="button" class="tab-btn ativo" id="tabTodos" onclick="mudarFiltro('todos')">Todos</button>
+            <button type="button" class="tab-btn" id="tabFaltam" onclick="mudarFiltro('faltam')">⏳ Falta Chegar</button>
+            <button type="button" class="tab-btn" id="tabParcial" onclick="mudarFiltro('parcial')">🟡 Parcial</button>
+            <button type="button" class="tab-btn" id="tabChegaram" onclick="mudarFiltro('chegaram')">✅ Chegaram</button>
+        </div>
+    </div>
+
+    <!-- Lista -->
+    <div id="listaRecepcao">
+        <p style="text-align:center; color:#94a3b8; padding:20px;">Carregando lista...</p>
+    </div>
+
+    <div class="status-sync" id="statusSync">Conectando ao banco de dados...</div>
+</div>
+
+<script>
+    const FIREBASE_URL = "https://igreja-batista-vida-b184c-default-rtdb.firebaseio.com";
+    const VALOR_NORMAL = 45.00;
+
+    let registros = [];
+    let filtroAtual = "todos";
+
+    function formatarMoeda(v) {
+        return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function mostrarToast(msg, erro = false) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.backgroundColor = erro ? "#ef4444" : "#10b981";
+        el.style.color = erro ? "#ffffff" : "#052e16";
+        el.style.display = "block";
+        setTimeout(() => { el.style.display = "none"; }, 2500);
+    }
+
+    function mudarFiltro(novoFiltro) {
+        filtroAtual = novoFiltro;
+        document.getElementById("tabTodos").classList.toggle("ativo", novoFiltro === "todos");
+        document.getElementById("tabFaltam").classList.toggle("ativo", novoFiltro === "faltam");
+        document.getElementById("tabParcial").classList.toggle("ativo", novoFiltro === "parcial");
+        document.getElementById("tabChegaram").classList.toggle("ativo", novoFiltro === "chegaram");
+        renderizar();
+    }
+
+    async function carregarDados() {
+        try {
+            const resp = await fetch(`${FIREBASE_URL}/virada_confirmados.json`);
+            if (!resp.ok) throw new Error("Erro");
+            const data = await resp.json();
+
+            registros = [];
+            if (data) {
+                Object.keys(data).forEach(key => {
+                    registros.push({ id: key, ...data[key] });
+                });
+            }
+            // Ordena alfabeticamente para facilitar na recepção
+            registros.sort((a, b) => (a.nome || "").localeCompare(b.nome || "", "pt-BR"));
+            document.getElementById("statusSync").textContent = "🟢 Sincronizado em tempo real";
+            renderizar();
+        } catch (e) {
+            document.getElementById("statusSync").textContent = "⚠️ Erro de conexão. Tentando novamente...";
+        }
+    }
+
+    async function atualizarPresenca(id, novaQtd) {
+        const item = registros.find(r => r.id === id);
+        if (!item) return;
+
+        const maxQtd = parseInt(item.qtd, 10) || 1;
+        const qtdValida = Math.max(0, Math.min(maxQtd, novaQtd));
+        const completo = qtdValida === maxQtd;
+
+        const agora = new Date();
+        const hora = agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+        // Atualiza apenas campos novos de recepção, sem mexer no financeiro
+        const dados = {
+            qtdPresente: qtdValida,
+            presente: completo,
+            horaCheckin: qtdValida > 0 ? hora : ""
+        };
+
+        try {
+            await fetch(`${FIREBASE_URL}/virada_confirmados/${id}.json`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dados)
+            });
+
+            item.qtdPresente = qtdValida;
+            item.presente = completo;
+            item.horaCheckin = dados.horaCheckin;
+
+            renderizar();
+
+            if (completo) {
+                mostrarToast(`✅ ${item.nome}: Check-in completo!`);
+            } else if (qtdValida > 0) {
+                mostrarToast(`🟡 ${item.nome}: ${qtdValida} de ${maxQtd} chegaram`);
+            } else {
+                mostrarToast(`Check-in removido de ${item.nome}`);
+            }
+        } catch (e) {
+            mostrarToast("Erro ao salvar. Verifique a internet.", true);
+        }
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function renderizar() {
+        let totalEsperados = 0;
+        let totalPresentes = 0;
+
+        registros.forEach(item => {
+            const qtd = parseInt(item.qtd, 10) || 1;
+            const pres = parseInt(item.qtdPresente, 10) || (item.presente ? qtd : 0);
+            totalEsperados += qtd;
+            totalPresentes += Math.min(qtd, pres);
+        });
+
+        const totalFaltam = Math.max(0, totalEsperados - totalPresentes);
+        const pct = totalEsperados > 0 ? Math.round((totalPresentes / totalEsperados) * 100) : 0;
+
+        document.getElementById("statEsperados").textContent = totalEsperados;
+        document.getElementById("statPresentes").textContent = totalPresentes;
+        document.getElementById("statFaltam").textContent = totalFaltam;
+        document.getElementById("progressBar").style.width = `${pct}%`;
+
+        const termo = (document.getElementById("buscaInput").value || "").toLowerCase().trim();
+
+        const filtrados = registros.filter(item => {
+            const qtd = parseInt(item.qtd, 10) || 1;
+            const pres = parseInt(item.qtdPresente, 10) || (item.presente ? qtd : 0);
+
+            if (filtroAtual === "faltam" && pres > 0) return false;
+            if (filtroAtual === "parcial" && !(pres > 0 && pres < qtd)) return false;
+            if (filtroAtual === "chegaram" && pres < qtd) return false;
+
+            if (termo) {
+                const nomeOk = (item.nome || "").toLowerCase().includes(termo);
+                const telOk = (item.telefone || "").toLowerCase().includes(termo);
+                return nomeOk || telOk;
+            }
+            return true;
+        });
+
+        const listaEl = document.getElementById("listaRecepcao");
+        if (filtrados.length === 0) {
+            listaEl.innerHTML = `<p style="text-align:center; color:#94a3b8; padding:24px; background:#162035; border-radius:12px;">Nenhuma pessoa encontrada neste filtro.</p>`;
+            return;
+        }
+
+        listaEl.innerHTML = filtrados.map(item => {
+            const qtd = parseInt(item.qtd, 10) || 1;
+            const pres = parseInt(item.qtdPresente, 10) || (item.presente ? qtd : 0);
+            const completo = pres >= qtd;
+            const parcial = pres > 0 && pres < qtd;
+
+            const classeCard = completo ? "status-chegou" : (parcial ? "status-parcial" : "");
+
+            // Verificação financeira apenas para alertar a recepção
+            const estaPago = Boolean(item.pago);
+            const totalNormal = qtd * VALOR_NORMAL;
+            const valorPago = parseFloat(item.valorPago) || 0;
+            const faltaPagar = Math.max(0, totalNormal - valorPago);
+
+            const badgePagamento = estaPago
+                ? `<span class="pay-badge pay-ok">✅ QUITADO</span>`
+                : `<span class="pay-badge pay-pend">⚠️ FALTA ${formatarMoeda(faltaPagar)}</span>`;
+
+            const horaTexto = item.horaCheckin ? ` • Entrou às ${escapeHtml(item.horaCheckin)}` : "";
+
+            return `
+                <div class="guest-card ${classeCard}">
+                    <div class="guest-top">
+                        <div>
+                            <div class="guest-name">${escapeHtml(item.nome)}</div>
+                            <div class="guest-info">
+                                📞 ${escapeHtml(item.telefone || "Sem telefone")} • Grupo de <strong>${qtd}</strong>${horaTexto}
+                            </div>
+                        </div>
+                        ${badgePagamento}
+                    </div>
+
+                    <div class="guest-actions">
+                        <div class="checkin-counter">
+                            <button type="button" class="btn-circle btn-minus" onclick="atualizarPresenca('${item.id}', ${pres - 1})" title="Remover 1">-</button>
+                            <div class="count-display">${pres} / ${qtd}</div>
+                            <button type="button" class="btn-circle btn-plus" onclick="atualizarPresenca('${item.id}', ${pres + 1})" title="Chegou +1">+</button>
+                        </div>
+
+                        ${completo
+                            ? `<button type="button" class="btn-checkin-all btn-desfazer" onclick="atualizarPresenca('${item.id}', 0)">↩️ Desfazer</button>`
+                            : `<button type="button" class="btn-checkin-all btn-marcar" onclick="atualizarPresenca('${item.id}', ${qtd})">✅ Dar Baixa (${qtd === 1 ? "Presente" : "Todos"})</button>`
+                        }
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    document.getElementById("buscaInput").addEventListener("input", renderizar);
+
+    carregarDados();
+    setInterval(carregarDados, 5000);
+</script>
+
+</body>
+</html>
